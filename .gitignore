@@ -7,26 +7,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Environment
+# Environment & Secrets
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+Backend/.env
+Backend/.env.*
+!.env.example
+!Backend/.env.example
+*.pem
+*.key
 
-# Build
-dist/
-build/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Vercel
+.vercel/
 
 # Project specific
 uploads/
+Backend/uploads/

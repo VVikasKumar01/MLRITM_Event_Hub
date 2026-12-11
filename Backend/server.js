@@ -1,265 +1,197 @@
-// server.js — Valorous 2K26 Backend
+// Backend/server.js — Centralized College Event Registration & Management Platform
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const jwt = require('jsonwebtoken');
-const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
-require('dotenv').config();
+const dns = require('dns');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+const { getJwtSecret } = require('./utils/jwtConfig');
+const { apiLimiter } = require('./middleware/rateLimiter');
+const { sendSafeServerError } = require('./utils/sanitize');
+
+const IS_PROD = process.env.NODE_ENV === 'production';
+const PORT = parseInt(process.env.PORT, 10) || 5000;
+const MONGO_URI = process.env.MONGO_URI || (!IS_PROD ? 'mongodb://localhost:27017/valorous2k26' : '');
+
+// Fail fast in production if critical environment configuration is missing
+if (!MONGO_URI) {
+  console.error('❌ FATAL: MONGO_URI environment variable is missing.');
+  process.exit(1);
+}
+getJwtSecret(); // Validates JWT_SECRET early at startup
+
+// ─── DNS CONFIGURATION FOR MONGODB ATLAS SRV ───
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch (e) {
+  console.warn('⚠️ Could not set custom DNS servers:', e.message);
+}
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'valorous2k26_secret_key';
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/valorous2k26';
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
-// ─── MIDDLEWARE ───
-app.use(cors());
-app.use(express.json());
-app.use('/uploads', express.static('uploads'));
+// ─── SECURITY HEADERS (CSP, HSTS, Framing, MIME Sniffing) ───
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com",
+      "img-src 'self' https: data:",
+      "connect-src 'self' https://*.onrender.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'"
+    ].join('; ')
+  );
+  if (IS_PROD || req.secure || req.headers['x-forwarded-proto'] === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  next();
+});
+
+// ─── RESTRICTED CORS ALLOWLIST (Supports exact origins & https://*.subdomain entries) ───
+const configuredOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map(s => s.trim())
+  .filter(Boolean);
+const defaultDevOrigins = [
+  `http://localhost:${PORT}`,
+  `http://127.0.0.1:${PORT}`
+];
+const originPatterns = (configuredOrigins.length ? configuredOrigins : defaultDevOrigins).map(entry => {
+  if (entry.startsWith('https://*.')) {
+    const suffix = entry.slice('https://*.'.length).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^https://[a-z0-9-]+\\.${suffix}$`, 'i');
+  }
+  return entry;
+});
+
+function isOriginAllowed(origin) {
+  return originPatterns.some(p => (p instanceof RegExp ? p.test(origin) : p === origin));
+}
+
+app.use(cors({
+  origin(origin, callback) {
+    // Allow same-origin / non-browser requests (no Origin header) and allowlisted origins
+    if (!origin || isOriginAllowed(origin)) {
+      return callback(null, true);
+    }
+    return callback(Object.assign(new Error('CORS origin not allowed'), { status: 403 }));
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+// ─── BODY PARSERS & RATE LIMITER ───
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use('/api/', apiLimiter);
+
+// Serve uploaded event posters safely (disable directory listing & dotfiles)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
+  dotfiles: 'ignore',
+  index: false
+}));
 
 // ─── DATABASE CONNECTION ───
 mongoose.connect(MONGO_URI)
-  .then(() => console.log('✅ MongoDB connected'))
-  .catch(err => console.error('❌ MongoDB error:', err));
+  .then(() => console.log('✅ MongoDB connected successfully to database'))
+  .catch(err => console.error('❌ MongoDB connection error:', err.message));
 
-// ─── SCHEMAS ───
-const EventSchema = new mongoose.Schema({
-  eventName: { type: String, required: true },
-  department: { type: String, required: true, enum: ['CSE', 'IT', 'CSD', 'CSM', 'CSC', 'ECE', 'EEE', 'MECH', 'CIVIL', 'MBA', 'PACE'] },
-  shortDescription: { type: String, required: true },
-  fullDescription: { type: String },
-  rules: [String],
-  date: { type: String },
-  venue: { type: String },
-  image: { type: String, default: '' },
-  emoji: { type: String, default: '⚡' },
-  coordinator: { type: String },
-  contact: { type: String },
-  prize: { type: String },
-  eventType: { type: String, enum: ['Technical', 'Non-Technical'], default: 'Technical' },
-}, { timestamps: true });
+// ─── MOUNT MODULAR API ROUTES ───
+const eventsRouter = require('./routes/events');
+const registrationsRouter = require('./routes/registrations');
+const adminRouter = require('./routes/admin');
+const settingsRouter = require('./routes/settings');
 
-const RegistrationSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true },
-  phone: { type: String, required: true },
-  college: { type: String, required: true },
-  department: { type: String, required: true },
-  year: { type: String, required: true },
-  eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
-  eventName: { type: String },
-}, { timestamps: true });
+app.use('/api/events', eventsRouter);
+app.use('/api/registrations', registrationsRouter);
+app.use('/api/register', registrationsRouter);
+app.use('/api/admin', adminRouter);
+app.use('/api/settings', settingsRouter);
 
-const AdminSchema = new mongoose.Schema({
-  username: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
+// Health check endpoint (minimal info; never leaks internals)
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'online',
+    platform: 'College Events Hub',
+    timestamp: new Date().toISOString(),
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'connecting/disconnected'
+  });
 });
 
-const Event = mongoose.model('Event', EventSchema);
-const Registration = mongoose.model('Registration', RegistrationSchema);
-const Admin = mongoose.model('Admin', AdminSchema);
+// ─── EXPLICIT PUBLIC FRONTEND STATIC ALLOWLIST ───
+// Never serve the project root directory ('..') directly so Backend/, .env, .git/, and scripts remain unreachable.
+const ROOT_DIR = path.join(__dirname, '..');
+const PUBLIC_HTML_PAGES = new Map([
+  ['/', 'index.html'],
+  ['/index.html', 'index.html'],
+  ['/events.html', 'events.html'],
+  ['/event-details.html', 'event-details.html'],
+  ['/withdraw.html', 'withdraw.html'],
+  ['/admin.html', 'admin.html']
+]);
 
-// ─── FILE UPLOAD ───
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    if (!fs.existsSync('uploads')) fs.mkdirSync('uploads');
-    cb(null, 'uploads/');
-  },
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + path.extname(file.originalname));
-  }
-});
-const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024 } });
+app.use('/assets', express.static(path.join(ROOT_DIR, 'assets'), {
+  dotfiles: 'ignore',
+  index: false
+}));
 
-// ─── AUTH MIDDLEWARE ───
-function authMiddleware(req, res, next) {
-  const token = req.headers['authorization']?.split(' ')[1];
-  if (!token) return res.status(401).json({ message: 'No token provided' });
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    req.admin = decoded;
-    next();
-  } catch {
-    res.status(403).json({ message: 'Invalid or expired token' });
-  }
+for (const [routePath, filename] of PUBLIC_HTML_PAGES.entries()) {
+  app.get(routePath, (req, res) => res.sendFile(path.join(ROOT_DIR, filename)));
 }
 
-// ─── ROUTES: EVENTS ───
-
-// GET all events (with optional department filter)
-app.get('/api/events', async (req, res) => {
-  try {
-    const filter = {};
-    if (req.query.dept) filter.department = req.query.dept;
-    const events = await Event.find(filter).sort({ createdAt: -1 });
-    res.json({ success: true, data: events });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+// Block API misses and unknown file probes cleanly instead of exposing files
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ success: false, message: 'API endpoint not found' });
   }
+  return res.status(404).sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 
-// GET single event
-app.get('/api/events/:id', async (req, res) => {
-  try {
-    const event = await Event.findById(req.params.id);
-    if (!event) return res.status(404).json({ message: 'Event not found' });
-    res.json({ success: true, data: event });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+// Global error handling middleware (sanitized message + correlation ID)
+app.use((err, req, res, next) => {
+  if (err && err.status === 403) {
+    return res.status(403).json({ success: false, message: err.message });
   }
+  if (err && err.message && err.message.includes('image files are allowed')) {
+    return res.status(400).json({ success: false, message: err.message });
+  }
+  return sendSafeServerError(res, err, 'An unexpected server error occurred', err.status || 500);
 });
 
-// POST create event (Admin only)
-app.post('/api/events', authMiddleware, (req, res, next) => {
-  // Only use multer for multipart uploads; skip for JSON (image URL)
-  if (req.is('multipart/form-data')) {
-    upload.single('image')(req, res, next);
+// ─── SERVER START & GRACEFUL SHUTDOWN ───
+const server = app.listen(PORT, () => {
+  console.log(`🚀 College Events Hub backend running on http://localhost:${PORT}`);
+  if (!process.env.GMAIL_USER) {
+    console.log('ℹ️  Add GMAIL_USER and GMAIL_APP_PASSWORD to .env to enable email confirmations');
   } else {
-    next();
-  }
-}, async (req, res) => {
-  try {
-    const eventData = { ...req.body };
-    if (req.body.rules && typeof req.body.rules === 'string') {
-      eventData.rules = req.body.rules.split('\n').filter(r => r.trim());
-    }
-    if (req.file) eventData.image = `/uploads/${req.file.filename}`;
-    // If image is a URL string passed in JSON, it stays in eventData.image already
-    const event = new Event(eventData);
-    await event.save();
-    res.status(201).json({ success: true, data: event });
-  } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
+    console.log('📧 Email confirmation service enabled');
   }
 });
 
-// PUT update event (Admin only)
-app.put('/api/events/:id', authMiddleware, (req, res, next) => {
-  if (req.is('multipart/form-data')) {
-    upload.single('image')(req, res, next);
-  } else {
-    next();
-  }
-}, async (req, res) => {
-  try {
-    const updateData = { ...req.body };
-    if (req.body.rules && typeof req.body.rules === 'string') {
-      updateData.rules = req.body.rules.split('\n').filter(r => r.trim());
-    }
-    if (req.file) updateData.image = `/uploads/${req.file.filename}`;
-    const event = await Event.findByIdAndUpdate(req.params.id, updateData, { new: true });
-    if (!event) return res.status(404).json({ message: 'Event not found' });
-    res.json({ success: true, data: event });
-  } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
-  }
-});
+function shutdown(signal) {
+  console.log(`\n${signal} received: closing HTTP server & database connection...`);
+  server.close(() => {
+    mongoose.connection.close(false).then(() => {
+      console.log('Server and MongoDB connection closed cleanly.');
+      process.exit(0);
+    }).catch(() => process.exit(1));
+  });
+  setTimeout(() => process.exit(1), 10000).unref();
+}
 
-// DELETE event (Admin only)
-app.delete('/api/events/:id', authMiddleware, async (req, res) => {
-  try {
-    const event = await Event.findByIdAndDelete(req.params.id);
-    if (!event) return res.status(404).json({ message: 'Event not found' });
-    res.json({ success: true, message: 'Event deleted' });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-});
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
-// ─── ROUTES: REGISTRATIONS ───
-
-// POST register for an event
-app.post('/api/register', async (req, res) => {
-  try {
-    const { name, email, phone, college, department, year, eventId } = req.body;
-    if (!name || !email || !phone || !college || !department || !year) {
-      return res.status(400).json({ message: 'All fields are required' });
-    }
-
-    // Check for duplicate registration
-    const existing = await Registration.findOne({ email, eventId });
-    if (existing) {
-      return res.status(409).json({ message: 'You have already registered for this event' });
-    }
-
-    // Get event name for reference
-    let eventName = '';
-    if (eventId) {
-      const ev = await Event.findById(eventId);
-      if (ev) eventName = ev.eventName;
-    }
-
-    const reg = new Registration({ name, email, phone, college, department, year, eventId, eventName });
-    await reg.save();
-    res.status(201).json({ success: true, message: 'Registration successful!', data: reg });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-});
-
-// GET all registrations (Admin only)
-app.get('/api/registrations', authMiddleware, async (req, res) => {
-  try {
-    const regs = await Registration.find().sort({ createdAt: -1 }).populate('eventId', 'eventName department');
-    res.json({ success: true, data: regs, total: regs.length });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-});
-
-// GET registrations by event
-app.get('/api/registrations/event/:eventId', authMiddleware, async (req, res) => {
-  try {
-    const regs = await Registration.find({ eventId: req.params.eventId });
-    res.json({ success: true, data: regs, total: regs.length });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-});
-
-// ─── ROUTES: ADMIN ───
-
-// POST admin login
-app.post('/api/admin/login', async (req, res) => {
-  try {
-    const { username, password } = req.body;
-
-    // DB admin check
-    const admin = await Admin.findOne({ username });
-    if (!admin || admin.password !== password) {
-      return res.status(401).json({ message: 'Invalid credentials' });
-    }
-    const token = jwt.sign({ username, role: 'admin' }, JWT_SECRET, { expiresIn: '24h' });
-    res.json({ success: true, token, message: 'Login successful' });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
-
-// GET analytics
-app.get('/api/admin/analytics', authMiddleware, async (req, res) => {
-  try {
-    const totalEvents = await Event.countDocuments();
-    const totalRegistrations = await Registration.countDocuments();
-    const depts = ['CSE', 'IT', 'CSD', 'CSM', 'CSC', 'ECE', 'EEE', 'MECH', 'CIVIL', 'MBA', 'PACE'];
-    const regsByDept = await Promise.all(
-      depts.map(async d => ({ dept: d, count: await Registration.countDocuments({ department: d }) }))
-    );
-    const uniqueColleges = await Registration.distinct('college');
-    res.json({ success: true, data: { totalEvents, totalRegistrations, regsByDept, uniqueColleges: uniqueColleges.length } });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
-
-// ─── SERVE FRONTEND ───
-app.use(express.static(path.join(__dirname, '..')));
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../index.html'));
-});
-
-// ─── START ───
-app.listen(PORT, () => {
-  console.log(`🚀 Valorous 2K26 server running on http://localhost:${PORT}`);
-});
+module.exports = app;

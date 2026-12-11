@@ -3,866 +3,586 @@
 
 <head>
   <script>
-    if (localStorage.getItem('v2k26_theme') === 'light') {
-      document.documentElement.classList.add('light-mode');
+    if (localStorage.getItem('ceh_theme_mode') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
     }
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Valorous 2K26 — TechFest</title>
+  <meta name="description" content="College Events Hub at MLRITM Hyderabad — discover hackathons, coding contests, workshops, project expos, cultural fests, and manage student registrations.">
+  <title>College Events Hub — Centralized Event Registration Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/ui.js" defer></script>
   <style>
-    :root {
-      --neon-cyan: #00f5ff;
-      --neon-magenta: #ff00aa;
-      --neon-gold: #ffd700;
-      --dark-bg: #020408;
-      --dark-surface: #060c14;
-      --dark-card: #0a1628;
-      --border-glow: rgba(0, 245, 255, 0.3);
-      --text-primary: #e8f4f8;
-      --text-muted: #7a9aaa;
-      --grid-line: rgba(0, 245, 255, 0.06);
-      --nav-bg: rgba(2, 4, 8, 0.85);
-      --logo-shadow: 0 0 20px var(--neon-cyan);
-      --hero-v-shadow: 0 0 40px var(--neon-cyan), 0 0 80px rgba(0, 245, 255, 0.4);
-      --hero-year-shadow: 0 0 30px var(--neon-gold);
-      --nav-link-shadow: 0 0 10px var(--neon-cyan);
-      --nav-cta-shadow: 0 0 20px var(--neon-cyan);
-      --cd-num-shadow: 0 0 20px var(--neon-cyan);
-      --btn-primary-shadow: 0 0 30px var(--neon-cyan), inset 0 0 30px rgba(0, 245, 255, 0.1);
-      --section-tag-shadow: 0 0 10px var(--neon-cyan);
-      --dept-abbr-shadow: 0 0 20px var(--neon-cyan);
-      --dept-card-hover-shadow: 0 0 30px rgba(0, 245, 255, 0.2);
-      --highlight-hover-shadow: 0 0 20px rgba(255, 0, 170, 0.1);
-      --btn-giant-shadow: 0 0 60px rgba(0, 245, 255, 0.4);
-      --social-btn-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
-    }
-
-    :root.light-mode {
-      --neon-cyan: #007788;
-      --neon-magenta: #c00080;
-      --neon-gold: #b39200;
-      --dark-bg: #f8fafc;
-      --dark-surface: #ffffff;
-      --dark-card: #e2e8f0;
-      --border-glow: rgba(0, 119, 136, 0.4);
-      --text-primary: #0f172a;
-      --text-muted: #475569;
-      --grid-line: rgba(0, 119, 136, 0.1);
-      --nav-bg: rgba(255, 255, 255, 0.85);
-      --logo-shadow: none;
-      --hero-v-shadow: none;
-      --hero-year-shadow: none;
-      --nav-link-shadow: none;
-      --nav-cta-shadow: none;
-      --cd-num-shadow: none;
-      --btn-primary-shadow: none;
-      --section-tag-shadow: none;
-      --dept-abbr-shadow: none;
-      --dept-card-hover-shadow: none;
-      --highlight-hover-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
-      --btn-giant-shadow: none;
-      --social-btn-shadow: none;
-    }
-
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--dark-bg);
-      color: var(--text-primary);
-      font-family: 'Rajdhani', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* ─── GRID BACKGROUND ─── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 5%;
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-glow);
-    }
-
-    .nav-logo {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.3rem;
-      color: var(--neon-cyan);
-      text-shadow: var(--logo-shadow);
-      letter-spacing: 3px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--neon-cyan);
-      text-shadow: var(--nav-link-shadow);
-    }
-
-    .nav-cta {
-      background: transparent;
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 8px 20px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
-      text-decoration: none;
-    }
-
-    .nav-cta:hover {
-      background: var(--neon-cyan);
-      color: var(--dark-bg);
-      box-shadow: var(--nav-cta-shadow);
-    }
-
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border-glow);
-      color: var(--text-primary);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s;
-      font-size: 1.1rem;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 10px var(--neon-cyan);
-      transform: scale(1.1);
-    }
-
-    /* ─── HERO ─── */
-    #hero {
-      min-height: 100vh;
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      min-height: 86vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 100px 5% 60px;
       text-align: center;
-    }
-
-    /* Orb decorations */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(80px);
-      opacity: 0.15;
-    }
-
-    .orb-1 {
-      width: 600px;
-      height: 600px;
-      background: var(--neon-cyan);
-      top: -200px;
-      left: -200px;
-      animation: orbFloat 8s ease-in-out infinite;
-    }
-
-    .orb-2 {
-      width: 400px;
-      height: 400px;
-      background: var(--neon-magenta);
-      bottom: -100px;
-      right: -100px;
-      animation: orbFloat 10s ease-in-out infinite reverse;
-    }
-
-    .orb-3 {
-      width: 300px;
-      height: 300px;
-      background: var(--neon-gold);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation: orbFloat 12s ease-in-out infinite;
-    }
-
-    @keyframes orbFloat {
-
-      0%,
-      100% {
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-30px)
-      }
-    }
-
-    .orb-3 {
-      animation: orb3Float 12s ease-in-out infinite;
-    }
-
-    @keyframes orb3Float {
-
-      0%,
-      100% {
-        transform: translate(-50%, -50%) scale(1)
-      }
-
-      50% {
-        transform: translate(-50%, -60%) scale(1.1)
-      }
+      padding: 124px clamp(16px, 5vw, 6%) 72px;
+      z-index: 1;
+      overflow: hidden;
     }
 
     .hero-eyebrow {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 4px;
-      color: var(--neon-magenta);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
       text-transform: uppercase;
-      margin-bottom: 24px;
-      position: relative;
+      margin-bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-xs);
     }
 
-    .hero-eyebrow::before,
-    .hero-eyebrow::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 60px;
-      height: 1px;
-      background: var(--neon-magenta);
-      opacity: 0.5;
+    .hero-eyebrow .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.18);
+      animation: pulseDot 2s ease-in-out infinite;
     }
 
-    .hero-eyebrow::before {
-      right: calc(100% + 16px);
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.75; }
     }
 
-    .hero-eyebrow::after {
-      left: calc(100% + 16px);
-    }
-
-    h1.hero-title {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: clamp(3.5rem, 12vw, 9rem);
-      line-height: 1;
-      letter-spacing: -2px;
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    h1.hero-title .v {
-      color: var(--neon-cyan);
-      text-shadow: var(--hero-v-shadow);
-    }
-
-    h1.hero-title .rest {
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 900px;
       color: var(--text-primary);
     }
 
-    h1.hero-title .year {
-      color: var(--neon-gold);
-      text-shadow: var(--hero-year-shadow);
+    .hero-title span.hl {
+      color: var(--accent);
+      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .hero-subtitle {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 300;
-      font-size: clamp(0.95rem, 2vw, 1.3rem);
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
       color: var(--text-muted);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 48px;
-      max-width: 700px;
+      max-width: 680px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
     }
 
-    /* Countdown */
-    .countdown-wrap {
+    /* HERO SEARCH BAR */
+    .hero-search-wrap {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto 44px;
       display: flex;
-      gap: 24px;
-      margin-bottom: 56px;
-      flex-wrap: wrap;
-      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cd-block {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 20px 28px;
+    .hero-search-wrap:focus-within {
+      border-color: var(--accent-bright);
+      box-shadow: var(--shadow-md), 0 0 0 4px rgba(2, 132, 199, 0.12);
+    }
+
+    .hero-search-icon {
+      color: var(--text-subtle);
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .hero-search-wrap input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 12px 10px;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .hero-search-wrap input::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .btn-hero-search {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: var(--text-on-accent);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 13px 24px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      border-radius: 9px;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -6px rgba(3, 105, 161, 0.45);
+    }
+
+    .btn-hero-search:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 24px -6px rgba(2, 132, 199, 0.5);
+    }
+
+    .btn-hero-search:active {
+      transform: scale(0.98);
+    }
+
+    /* STATS STRIP */
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(135px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-stat-card {
+      padding: 20px 18px;
+      border-radius: var(--radius-md);
       text-align: center;
-      position: relative;
-      min-width: 90px;
     }
 
-    .cd-block::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0, 245, 255, 0.05) 0%, transparent 60%);
+    .hero-stat-card .stat-icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      margin: 0 auto 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-soft-border);
     }
 
-    .cd-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--neon-cyan);
-      text-shadow: var(--cd-num-shadow);
-      line-height: 1;
+    .hero-stat-card .stat-icon-pill.warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: var(--warm-border);
     }
 
-    .cd-label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 3px;
+    .hero-stat-card .num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat-card .num.prize {
+      color: var(--warm);
+    }
+
+    .hero-stat-card .label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       text-transform: uppercase;
       margin-top: 6px;
     }
 
-    .hero-btns {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn-primary {
-      background: var(--neon-cyan);
-      color: var(--dark-bg);
-      border: none;
-      padding: 16px 40px;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
-      text-decoration: none;
-      clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
-    }
-
-    .btn-primary:hover {
-      background: var(--dark-bg);
-      color: var(--neon-cyan);
-      box-shadow: var(--btn-primary-shadow);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 16px 40px;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
-      text-decoration: none;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 3px;
-      animation: bounce 2s infinite;
-    }
-
-    .scroll-hint-line {
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--neon-cyan), transparent);
-    }
-
-    @keyframes bounce {
-
-      0%,
-      100% {
-        transform: translateX(-50%) translateY(0)
-      }
-
-      50% {
-        transform: translateX(-50%) translateY(8px)
-      }
-    }
-
-    /* ─── SECTION BASE ─── */
-    section {
+    /* PAGE SECTIONS */
+    .band-surface {
+      background: rgba(248, 250, 252, 0.88);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       position: relative;
       z-index: 1;
     }
 
-    .section-inner {
-      max-width: 1200px;
+    :root.dark-mode .band-surface {
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .page-section {
+      padding: 84px clamp(16px, 5vw, 6%);
+      max-width: 1300px;
       margin: 0 auto;
-      padding: 100px 5%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .section-tag {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 5px;
-      color: var(--neon-magenta);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      margin-bottom: 8px;
     }
 
-    .section-tag::before {
-      content: '//';
-      color: var(--neon-cyan);
-    }
-
-    h2.section-title {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      line-height: 1.1;
-      margin-bottom: 48px;
-      letter-spacing: -1px;
-    }
-
-    h2.section-title .hl {
-      color: var(--neon-cyan);
-    }
-
-    /* ─── ABOUT COLLEGE ─── */
-    #about {
-      background: linear-gradient(to bottom, var(--dark-bg), var(--dark-surface));
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .about-text p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .about-text p strong {
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+      letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
-    .about-stats {
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .view-all-link {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent-text);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .view-all-link:hover {
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -6px rgba(3, 105, 161, 0.35);
+    }
+
+    /* CARD GRID */
+    .card-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
       gap: 24px;
     }
 
-    .stat-card {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 28px 24px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 40px rgba(0, 245, 255, 0.15);
-    }
-
-    .stat-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(to right, var(--neon-cyan), var(--neon-magenta));
-    }
-
-    .stat-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.5rem;
-      font-weight: 900;
-      color: var(--neon-cyan);
-      line-height: 1;
-    }
-
-    .stat-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      letter-spacing: 1px;
-      margin-top: 8px;
-    }
-
-    /* ─── ABOUT FEST ─── */
-    #fest {
-      background: var(--dark-surface);
-    }
-
-    .fest-features {
+    /* CATEGORIES GRID */
+    .categories-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 36px 28px;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s;
-    }
-
-    .feature-card:hover {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 30px rgba(0, 245, 255, 0.1);
-      transform: translateY(-6px);
-    }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      background: var(--neon-cyan);
-      opacity: 0;
-      top: -50px;
-      right: -50px;
-      filter: blur(40px);
-      transition: opacity 0.3s;
-    }
-
-    .feature-card:hover::before {
-      opacity: 0.15;
-    }
-
-    .feature-icon {
-      font-size: 2.5rem;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .feature-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-
-    .feature-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    /* ─── DEPARTMENTS ─── */
-    #departments {
-      background: var(--dark-bg);
-    }
-
-    .dept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr));
       gap: 16px;
     }
 
-    .dept-card {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 28px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.3s;
+    .category-box {
+      padding: 22px 20px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .category-box .icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .category-box:hover .icon-wrap {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .category-box .name {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .category-box .sub {
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* EVENT CARD */
+    .event-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-poster {
+      height: 192px;
+      background: var(--bg-poster-fallback);
       position: relative;
       overflow: hidden;
-    }
-
-    .dept-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0, 245, 255, 0.08), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .dept-card:hover {
-      border-color: var(--neon-cyan);
-      transform: scale(1.05);
-      box-shadow: var(--dept-card-hover-shadow);
-    }
-
-    .dept-card:hover::before {
-      opacity: 1;
-    }
-
-    .dept-abbr {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--neon-cyan);
-      text-shadow: var(--dept-abbr-shadow);
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .dept-name {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      letter-spacing: 1px;
-    }
-
-    /* ─── HIGHLIGHTS ─── */
-    #highlights {
-      background: var(--dark-surface);
-    }
-
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .highlight-item {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 28px 32px;
       display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      transition: all 0.3s;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
     }
 
-    .highlight-item:hover {
-      border-color: var(--neon-magenta);
-      box-shadow: var(--highlight-hover-shadow);
+    .poster-icon-medallion {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-soft-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hi-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--neon-magenta);
-      opacity: 0.4;
-      line-height: 1;
-      min-width: 48px;
+    .event-card:hover .poster-icon-medallion {
+      transform: scale(1.08) rotate(-3deg);
     }
 
-    .hi-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
+    .card-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .event-card:hover .card-poster img {
+      transform: scale(1.05);
+    }
+
+    .badge-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+    }
+
+    .card-content {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-org {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-transform: uppercase;
       margin-bottom: 8px;
     }
 
-    .hi-desc {
-      font-size: 0.9rem;
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.32;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.6;
-    }
-
-    /* ─── CTA TO EVENTS ─── */
-    #events-cta {
-      background: var(--dark-bg);
-      text-align: center;
-    }
-
-    .cta-inner {
-      padding: 120px 5%;
-    }
-
-    .cta-label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 5px;
-      color: var(--neon-gold);
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
-    .cta-title {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      line-height: 1.1;
-      margin-bottom: 32px;
-      letter-spacing: -1px;
-    }
-
-    .cta-sub {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 48px;
-    }
-
-    .btn-giant {
-      background: transparent;
-      border: 2px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 20px 60px;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.4s;
-      text-decoration: none;
-      display: inline-block;
-      position: relative;
+      margin-bottom: 18px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .btn-giant::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--neon-cyan);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s;
+    .card-footer {
+      display: flex;
+      gap: 10px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      margin-top: auto;
     }
 
-    .btn-giant:hover::before {
-      transform: scaleX(1);
+    .btn-details {
+      flex: 1;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.86rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-xs);
     }
 
-    .btn-giant span {
-      position: relative;
-      z-index: 1;
+    .btn-details:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transform: translateY(-1px);
     }
 
-    .btn-giant:hover {
-      color: var(--dark-bg);
-      box-shadow: var(--btn-giant-shadow);
+    .btn-register-quick {
+      flex: 1.3;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: var(--text-on-accent);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      border-radius: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px -4px rgba(3, 105, 161, 0.4);
     }
 
-    /* ─── FOOTER ─── */
+    .btn-register-quick:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 20px -5px rgba(2, 132, 199, 0.5);
+    }
+
+    /* ABOUT / ECOSYSTEM */
+    .about-ecosystem {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .about-text p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .about-media {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .about-ecosystem:hover .about-media img {
+      transform: scale(1.03);
+    }
+
+    /* FOOTER */
     footer {
-      background: var(--dark-surface);
-      border-top: 1px solid var(--border-glow);
-      padding: 60px 5% 32px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 64px clamp(16px, 5vw, 6%) 32px;
       position: relative;
       z-index: 1;
     }
 
-    .footer-inner {
-      max-width: 1200px;
+    .footer-grid {
+      max-width: 1300px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
+      grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 40px;
     }
 
-    .footer-logo {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.5rem;
-      color: var(--neon-cyan);
-      text-shadow: var(--logo-shadow);
-      margin-bottom: 16px;
-      letter-spacing: 3px;
+    .footer-brand .logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .footer-college {
-      font-size: 0.9rem;
+    .footer-brand .logo span {
+      color: var(--accent);
+    }
+
+    .footer-brand p {
       color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    .footer-college a {
-      color: var(--neon-cyan);
-      text-decoration: none;
+      font-size: 0.92rem;
+      line-height: 1.65;
     }
 
     .footer-head {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 0.08em;
       color: var(--text-primary);
-      margin-bottom: 20px;
       text-transform: uppercase;
+      margin-bottom: 16px;
     }
 
     .footer-links {
@@ -871,504 +591,503 @@
 
     .footer-links li {
       margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     .footer-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9rem;
       transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .footer-links a:hover {
-      color: var(--neon-cyan);
-    }
-
-    .social-row {
-      display: flex;
-      gap: 16px;
-      margin-top: 12px;
-    }
-
-    .social-btn {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--border-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 1rem;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-
-    .social-btn:hover {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-      box-shadow: var(--social-btn-shadow);
+      color: var(--accent);
     }
 
     .footer-bottom {
-      max-width: 1200px;
+      max-width: 1300px;
       margin: 0 auto;
+      border-top: 1px solid var(--border);
       padding-top: 24px;
-      border-top: 1px solid var(--border-glow);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-family: 'Share Tech Mono', monospace;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* ─── SCROLL REVEAL ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s, transform 0.7s;
+    @media (max-width: 960px) {
+      .hero-stats-row { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .about-ecosystem { grid-template-columns: 1fr; }
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media(max-width:900px) {
-
-      .about-grid,
-      .highlights-grid,
-      .footer-inner {
-        grid-template-columns: 1fr;
-      }
-
-      .fest-features {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media(max-width:600px) {
-      .fest-features {
-        grid-template-columns: 1fr;
-      }
-
-      .dept-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      h1.hero-title {
-        letter-spacing: -1px;
-      }
-
-      .hero-eyebrow::before,
-      .hero-eyebrow::after {
-        display: none;
-      }
+    @media (max-width: 600px) {
+      .hero-search-wrap { flex-direction: column; padding: 10px; align-items: stretch; }
+      .hero-search-icon { display: none; }
+      .btn-hero-search { width: 100%; justify-content: center; }
+      .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
-  <script>
-    // Apply theme immediately to prevent FOUC
-    if (localStorage.getItem('v2k26_theme') === 'light') {
-      document.documentElement.classList.add('light-mode');
-    }
-  </script>
 </head>
 
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">VALOROUS<span style="color:var(--neon-gold)">2K26</span></div>
+  <!-- GLASSMORPHISM NAVIGATION BAR -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo" id="brandLogo">
+      <span class="nav-logo-mark">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </span>
+      <span>COLLEGE<span class="accent-word">EVENTS</span> HUB</span>
+    </a>
+
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#fest">TechFest</a></li>
-      <li><a href="#departments">Depts</a></li>
-      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="events.html">Browse Events</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#closing-soon">Closing Soon</a></li>
+      <li><a href="withdraw.html">Withdraw</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <div style="display:flex; gap:16px; align-items:center;">
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
-        <script>document.write(localStorage.getItem('v2k26_theme') === 'light' ? '🌙' : '☀️')</script>
-        <noscript>☀️</noscript>
-      </button>
-      <a href="events.html" class="nav-cta">View Events</a>
+
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme"></button>
+      <a href="events.html" class="nav-btn nav-btn-primary hide-xs arrow-nudge">
+        <span>Explore Events</span>
+        <span class="arrow">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false"></button>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="events.html">Browse All Events</a>
+    <a href="#categories">Event Categories</a>
+    <a href="#closing-soon">Closing Soon</a>
+    <a href="withdraw.html">Withdraw Registration</a>
+    <a href="#about">About Platform</a>
+    <a href="#contact">Contact &amp; Inquiries</a>
+  </div>
 
-    <div class="hero-eyebrow">MLRITM TechFest 2026</div>
+  <main>
+  <!-- HERO SECTION -->
+  <header id="hero" class="hero-section">
+    <div class="hero-eyebrow hero-enter">
+      <span class="live-dot"></span>
+      <span>Valorous 2K26 TechFest &amp; Centralized Platform Gateway</span>
+    </div>
 
-    <h1 class="hero-title">
-      <span class="v">V</span><span class="rest">ALOROUS</span><br>
-      <span class="year">2K26</span>
+    <h1 class="hero-title hero-enter hero-delay-1">
+      Discover, Register &amp; Conquer <span class="hl">College Events</span>
     </h1>
 
-    <p class="hero-subtitle">
-      TechFest of Marri Laxman Reddy Institute<br>of Technology and Management
+    <p class="hero-sub hero-enter hero-delay-2" id="heroTagline">
+      Your centralized gateway for college hackathons, technical paper presentations, coding championships, robotics leagues, and sports competitions.
     </p>
 
-    <div class="countdown-wrap" id="countdown">
-      <div class="cd-block">
-        <div class="cd-num" id="cd-days">00</div>
-        <div class="cd-label">Days</div>
+    <!-- LIVE SEARCH BAR -->
+    <form class="hero-search-wrap hero-enter hero-delay-3" onsubmit="handleHeroSearch(event)">
+      <span class="hero-search-icon" aria-hidden="true">
+        <svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input type="text" id="heroSearchInput" placeholder="Search hackathons, coding contests, workshops, project expo...">
+      <button type="submit" class="btn-hero-search arrow-nudge">
+        <span>Find Events</span>
+        <span class="arrow">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </button>
+    </form>
+
+    <!-- LIVE METRICS -->
+    <div class="hero-stats-row hero-enter hero-delay-4">
+      <div class="hero-stat-card interactive-card">
+        <div class="stat-icon-pill">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="num" id="statEventsCount">30+</div>
+        <div class="label">Total Events</div>
       </div>
-      <div class="cd-block">
-        <div class="cd-num" id="cd-hrs">00</div>
-        <div class="cd-label">Hours</div>
+      <div class="hero-stat-card interactive-card">
+        <div class="stat-icon-pill">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="num" id="statStudentsCount">2000+</div>
+        <div class="label">Participating Students</div>
       </div>
-      <div class="cd-block">
-        <div class="cd-num" id="cd-min">00</div>
-        <div class="cd-label">Minutes</div>
+      <div class="hero-stat-card interactive-card">
+        <div class="stat-icon-pill">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div class="num">10</div>
+        <div class="label">Event Categories</div>
       </div>
-      <div class="cd-block">
-        <div class="cd-num" id="cd-sec">00</div>
-        <div class="cd-label">Seconds</div>
+      <div class="hero-stat-card interactive-card">
+        <div class="stat-icon-pill warm">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <div class="num prize">₹1.5L+</div>
+        <div class="label">Prize Pool</div>
       </div>
     </div>
+  </header>
 
-    <div class="hero-btns">
-      <a href="events.html" class="btn-primary">Explore Events</a>
-      <a href="#about" class="btn-outline">Learn More</a>
+  <!-- FEATURED EVENTS SECTION -->
+  <section id="featured" class="page-section">
+    <div class="section-header reveal-on-scroll">
+      <div>
+        <div class="section-tag">Curated Highlights</div>
+        <h2 class="section-title">Featured <span>Events</span></h2>
+      </div>
+      <a href="events.html" class="view-all-link arrow-nudge">
+        <span>View All Events</span>
+        <span class="arrow">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
     </div>
 
-    <div class="scroll-hint">
-      <span>SCROLL</span>
-      <div class="scroll-hint-line"></div>
+    <div class="card-grid" id="featuredGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted);font-family:var(--font-mono);font-size:0.85rem;">
+        LOADING FEATURED EVENTS...
+      </div>
     </div>
   </section>
 
-  <!-- ABOUT COLLEGE -->
-  <section id="about">
-    <div class="section-inner">
-      <h2 class="section-title">Shaping Tomorrow's<br><span class="hl">Innovators</span></h2>
-      <div class="about-grid reveal">
+  <!-- EVENT CATEGORIES GRID -->
+  <div class="band-surface">
+    <section id="categories" class="page-section">
+      <div class="section-header reveal-on-scroll">
+        <div>
+          <div class="section-tag">Directory Taxonomies</div>
+          <h2 class="section-title">Browse by <span>Category</span></h2>
+        </div>
+        <a href="events.html" class="view-all-link arrow-nudge">
+          <span>Directory Index</span>
+          <span class="arrow">
+            <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="categories-grid">
+        <a href="events.html?category=Technical+Events" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="name">Technical Events</div>
+          <div class="sub">Circuit, CAD, AI, Civil</div>
+        </a>
+        <a href="events.html?category=Hackathons" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+          <div class="name">Hackathons</div>
+          <div class="sub">24-Hour Prototype Sprints</div>
+        </a>
+        <a href="events.html?category=Coding+Competitions" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="name">Coding Competitions</div>
+          <div class="sub">DSA, Algorithmic Speed</div>
+        </a>
+        <a href="events.html?category=Workshops" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="name">Workshops</div>
+          <div class="sub">Hands-on Edge AI, Cloud</div>
+        </a>
+        <a href="events.html?category=Project+Competitions" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <div class="name">Project Expo</div>
+          <div class="sub">Hardware, IoT, Working Models</div>
+        </a>
+        <a href="events.html?category=Cultural+Events" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="name">Cultural Events</div>
+          <div class="sub">Music, Dance, DJ Night</div>
+        </a>
+        <a href="events.html?category=Sports+Events" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+          <div class="name">Sports &amp; E-Sports</div>
+          <div class="sub">LAN, Cricket, Athletics</div>
+        </a>
+        <a href="events.html?category=Seminars+and+Conferences" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div class="name">Seminars &amp; B-Plans</div>
+          <div class="sub">Startup Pitches, Keynotes</div>
+        </a>
+        <a href="events.html?category=External+College+Events" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+          <div class="name">External Events</div>
+          <div class="sub">SIH, Inter-Collegiate Cups</div>
+        </a>
+        <a href="events.html?category=Other+Events" class="category-box interactive-card reveal-on-scroll">
+          <div class="icon-wrap"><svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="name">Other Events</div>
+          <div class="sub">Quizzes, Aptitude, Treasure Hunt</div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- REGISTRATION CLOSING SOON SECTION -->
+  <section id="closing-soon" class="page-section">
+    <div class="section-header reveal-on-scroll">
+      <div>
+        <div class="section-tag">Urgent Action Required</div>
+        <h2 class="section-title">Registration <span>Closing Soon</span></h2>
+      </div>
+      <a href="events.html" class="view-all-link arrow-nudge">
+        <span>Full Schedule</span>
+        <span class="arrow">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="card-grid" id="closingSoonGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted);font-family:var(--font-mono);font-size:0.85rem;">
+        CHECKING DEADLINES...
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PLATFORM & ECOSYSTEM -->
+  <div class="band-surface">
+    <section id="about" class="page-section">
+      <div class="about-ecosystem reveal-on-scroll">
         <div class="about-text">
+          <div class="section-tag">Institutional Ecosystem</div>
+          <h3>Marri Laxman Reddy Institute of Technology &amp; Management</h3>
           <p>
-            <strong>Marri Laxman Reddy Institute of Technology and Management (MLRITM)</strong> is a premier engineering
-            and management institution located in Hyderabad, Telangana.
+            MLRITM Hyderabad is committed to empowering students through rigorous engineering pedagogy, research incubation, and dynamic competitive platforms.
           </p>
           <p>
-            Affiliated to Jawaharlal Nehru Technological University (JNTU), the institute offers a broad spectrum of
-            undergraduate and postgraduate programs across engineering, technology, and management disciplines.
+            The <strong>College Events Hub</strong> streamlines event participation: submit student or team credentials once, receive a verified institutional registration reference ID, and seamlessly transition to original organizer portals.
           </p>
-          <p>
-            MLRITM is committed to fostering innovation, technical excellence, and holistic development — producing
-            engineers and leaders equipped for a rapidly evolving technological world.
-          </p>
+          <div style="margin-top:24px;">
+            <a href="events.html" class="btn-hero-search arrow-nudge">
+              <span>Explore Events Directory</span>
+              <span class="arrow">
+                <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
-        <div class="about-stats">
-          <div class="stat-card reveal">
-            <div class="stat-num">5000+</div>
-            <div class="stat-desc">Students Enrolled</div>
-          </div>
-          <div class="stat-card reveal">
-            <div class="stat-num">9+</div>
-            <div class="stat-desc">Departments</div>
-          </div>
-          <div class="stat-card reveal">
-            <div class="stat-num">200+</div>
-            <div class="stat-desc">Faculty Members</div>
-          </div>
-          <div class="stat-card reveal">
-            <div class="stat-num">15+</div>
-            <div class="stat-desc">Years of Excellence</div>
-          </div>
+        <div class="about-media">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Students Innovating at MLRITM" loading="lazy" decoding="async">
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
+  </main>
 
-  <!-- ABOUT FEST -->
-  <section id="fest">
-    <div class="section-inner">
-      <h2 class="section-title">Where Code Meets<br><span class="hl">Culture</span></h2>
-      <div class="fest-features reveal">
-        <div class="feature-card">
-          <span class="feature-icon">⚡</span>
-          <div class="feature-title">Technical Events</div>
-          <div class="feature-desc">Hackathons, coding contests, robotics, circuit design, and 30+ cutting-edge
-            technical competitions across departments.</div>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🎯</span>
-          <div class="feature-title">Paper Presentations</div>
-          <div class="feature-desc">Showcase your research and innovative ideas to industry experts, faculty panels, and
-            fellow technologists.</div>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🚀</span>
-          <div class="feature-title">Project Expo</div>
-          <div class="feature-desc">Present live working prototypes, IoT projects, AI models, and engineering
-            innovations for prizes and recognition.</div>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🎮</span>
-          <div class="feature-title">Gaming & Fun Zone</div>
-          <div class="feature-desc">E-sports tournaments, tech quizzes, treasure hunts, and interactive entertainment
-            events across the fest.</div>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🏆</span>
-          <div class="feature-title">Prize Pool ₹30K+</div>
-          <div class="feature-desc">Compete for a total prize pool exceeding thirty thousand rupees, certificates,
-            trophies,
-            and exclusive goodies.</div>
-        </div>
-        <!--<div class="feature-card">
-          <span class="feature-icon">🌐</span>
-          <div class="feature-title">Industry Talks</div>
-          <div class="feature-desc">Guest lectures and workshops by top engineers, startup founders, and tech leaders
-            from across India.</div>
-        </div>-->
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">COLLEGE<span>EVENTS</span> HUB</div>
+        <p>
+          Centralized Student Registration &amp; Event Management Gateway.<br>
+          Marri Laxman Reddy Institute of Technology &amp; Management (MLRITM),<br>
+          Dundigal, Hyderabad, Telangana — 500043.
+        </p>
       </div>
-    </div>
-  </section>
 
-  <!-- DEPARTMENTS -->
-  <section id="departments">
-    <div class="section-inner">
-      <h2 class="section-title">11 Departments,<br><span class="hl">One Stage</span></h2>
-      <div class="dept-grid reveal">
-        <div class="dept-card" onclick="window.location.href='events.html#CSE'"><span class="dept-abbr">CSE</span>
-          <div class="dept-name">Computer Science</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#IT'"><span class="dept-abbr">IT</span>
-          <div class="dept-name">Information Technology</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#CSD'"><span class="dept-abbr">CSD</span>
-          <div class="dept-name">CS (Data Science)</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#CSM'"><span class="dept-abbr">CSM</span>
-          <div class="dept-name">CS (AI & ML)</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#CSC'"><span class="dept-abbr">CSC</span>
-          <div class="dept-name">CS (Cloud)</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#ECE'"><span class="dept-abbr">ECE</span>
-          <div class="dept-name">Electronics & Comm.</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#EEE'"><span class="dept-abbr">EEE</span>
-          <div class="dept-name">Electrical Engineering</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#MECH'"><span class="dept-abbr">MECH</span>
-          <div class="dept-name">Mechanical Engineering</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#CIVIL'"><span class="dept-abbr">CIVIL</span>
-          <div class="dept-name">Civil Engineering</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#MBA'"><span class="dept-abbr">MBA</span>
-          <div class="dept-name">Master's in Business Administration</div>
-        </div>
-        <div class="dept-card" onclick="window.location.href='events.html#PACE'"><span class="dept-abbr">PACE</span>
-          <div class="dept-name">Placement and Career Empowerment</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HIGHLIGHTS -->
-  <section id="highlights">
-    <div class="section-inner">
-      <h2 class="section-title">What Makes Us<br><span class="hl">Valorous</span></h2>
-      <div class="highlights-grid reveal">
-        <div class="highlight-item">
-          <div class="hi-num">01</div>
-          <div>
-            <div class="hi-title">30+ Technical Events</div>
-            <div class="hi-desc">From AI hackathons to civil model competitions — there's something challenging for
-              every engineer.</div>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="hi-num">02</div>
-          <div>
-            <div class="hi-title">Inter-College Competition</div>
-            <div class="hi-desc">Open to students from colleges across Telangana and Andhra Pradesh.</div>
-          </div>
-        </div>
-        <!--<div class="highlight-item">
-          <div class="hi-num">03</div>
-          <div>
-            <div class="hi-title">Live DJ Night & Cultural</div>
-            <div class="hi-desc">End the fest with a spectacular cultural night featuring performances, DJ, and the
-              awards ceremony.</div>
-          </div>
-        </div>-->
-        <div class="highlight-item">
-          <div class="hi-num">03</div>
-          <div>
-            <div class="hi-title">Smart Registration</div>
-            <div class="hi-desc">Digital registrations, instant confirmations, and real-time event updates via our
-              platform.</div>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="hi-num">04</div>
-          <div>
-            <div class="hi-title">Cash Prizes + Goodies</div>
-            <div class="hi-desc">Winners receive cash prizes, certificates, trophies, and exclusive Valorous 2K26
-              merchandise.</div>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="hi-num">05</div>
-          <div>
-            <div class="hi-title">Industry Networking</div>
-            <div class="hi-desc">Connect directly with industry professionals, alumni, and startup founders attending
-              the fest.</div>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="hi-num">06</div>
-          <div>
-            <div class="hi-title">Auto Expo</div>
-            <div class="hi-desc">Explore cutting-edge automobiles, motorcycles, and mechanical innovations...</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA TO EVENTS -->
-  <section id="events-cta">
-    <div class="cta-inner">
-      <h2 class="cta-title reveal">Browse All <span style="color:var(--neon-cyan)">Events</span></h2>
-      <p class="cta-sub reveal">Explore 30+ events across 9 departments. Find your event, register, and conquer.</p>
-      <a href="events.html" class="btn-giant reveal"><span>EXPLORE EVENTS →</span></a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
       <div>
-        <div class="footer-logo">VALOROUS 2K26</div>
-        <div class="footer-college">
-          Marri Laxman Reddy Institute of Technology<br>and Management<br>
-          Dundigal, Hyderabad, Telangana — 500043<br><br>
-          <a href="https://www.mlritm.ac.in" target="_blank">www.mlritm.ac.in</a>
-        </div>
-        <div class="social-row" style="margin-top:20px">
-          <a class="social-btn" href="#" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-              height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
-              <path
-                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
-            </svg></a>
-          <a class="social-btn" href="#" title="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-              fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16">
-              <path
-                d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
-            </svg></a>
-          <a class="social-btn" href="#" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-              fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
-              <path
-                d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
-            </svg></a>
-          <a class="social-btn" href="#" title="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-              fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">
-              <path
-                d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
-            </svg></a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-head">Quick Links</div>
+        <div class="footer-head">Quick Navigation</div>
         <ul class="footer-links">
-          <li><a href="#about">About College</a></li>
-          <li><a href="#fest">About Fest</a></li>
-          <li><a href="#departments">Departments</a></li>
-          <li><a href="events.html">Events</a></li>
+          <li><a href="events.html">Browse All Events</a></li>
+          <li><a href="#categories">Event Categories</a></li>
+          <li><a href="#closing-soon">Deadlines Closing Soon</a></li>
+          <li><a href="withdraw.html">Withdraw Registration</a></li>
+          <li><a href="#about">About Platform</a></li>
         </ul>
       </div>
+
       <div>
-        <div class="footer-head">Departments</div>
+        <div class="footer-head">Popular Tracks</div>
         <ul class="footer-links">
-          <li><a href="events.html#CSE">CSE</a></li>
-          <li><a href="events.html#IT">IT</a></li>
-          <li><a href="events.html#ECE">ECE</a></li>
-          <li><a href="events.html#EEE">EEE</a></li>
-          <li><a href="events.html#MECH">MECH</a></li>
-          <li><a href="events.html#CIVIL">CIVIL</a></li>
+          <li><a href="events.html?category=Hackathons">24-Hour Hackathons</a></li>
+          <li><a href="events.html?category=Coding+Competitions">Coding Competitions</a></li>
+          <li><a href="events.html?category=Workshops">Technical Workshops</a></li>
+          <li><a href="events.html?category=Project+Competitions">Project Expo 2026</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-head">Contact &amp; Inquiries</div>
+        <ul class="footer-links">
+          <li>General: <a href="mailto:events@mlritm.ac.in">events@mlritm.ac.in</a></li>
+          <li>Campus: +91 040 2955 6188</li>
+          <li>Convenor: Dr. Priya Sharma</li>
+          <li><a href="https://www.mlritm.ac.in" target="_blank" rel="noopener">www.mlritm.ac.in</a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <span>© 2026 VALOROUS 2K26 — MLRITM TechFest</span>
-      <span>Designed by V Vikas Kumar</span>
+      <div>© 2026 College Events Hub | Valorous 2K26 Platform · MLRITM Hyderabad.</div>
+      <div>Engineered for Seamless Institutional Event Discovery.</div>
     </div>
   </footer>
 
   <script>
-    // Countdown Timer — Target: March 16, 2026 at 10:00 AM IST (UTC+5:30)
-    const targetDate = new Date('2026-03-16T10:00:00+05:30');
-    function updateCountdown() {
-      const now = new Date();
-      const diff = targetDate - now;
-      if (diff <= 0) { document.getElementById('countdown').innerHTML = '<div style="font-family:Orbitron;color:var(--neon-cyan);font-size:1.5rem;letter-spacing:3px;">THE FEST IS LIVE! 🚀</div>'; return; }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const min = Math.floor((diff / (1000 * 60)) % 60);
-      const sec = Math.floor((diff / 1000) % 60);
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-hrs').textContent = String(hrs).padStart(2, '0');
-      document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
-      document.getElementById('cd-sec').textContent = String(sec).padStart(2, '0');
+    const API_BASE = window.CEH_CONFIG.API_BASE;
+    const apiFetch = window.CEH_CONFIG.fetch;
+
+    function getUiIcon(name, size) {
+      return window.CEH_UI ? window.CEH_UI.icon(name, size) : '';
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
 
-    // Scroll Reveal
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    function getCategoryIconHtml(category) {
+      const iconName = window.CEH_UI ? window.CEH_UI.categoryIconName(category) : 'zap';
+      return `<div class="poster-icon-medallion">${getUiIcon(iconName, 'icon-lg')}</div>`;
+    }
 
-    // Theme Toggle & Sync Logic
-    const themeBtn = document.getElementById('themeToggle');
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('heroSearchInput').value.trim();
+      location.href = `events.html?search=${encodeURIComponent(q)}`;
+    }
 
-    function updateThemeIcon() {
-      if (themeBtn) {
-        const isLight = document.documentElement.classList.contains('light-mode');
-        themeBtn.innerHTML = (isLight ? '🌙' : '☀️') + '<noscript>☀️</noscript>';
+    async function initLandingPage() {
+      try {
+        apiFetch(`${API_BASE}/settings/platform`, {}, { silent: true })
+          .then(r => r.json())
+          .then(json => {
+            if (json.success && json.data && json.data.platformName) {
+              document.title = `${json.data.platformName} — Centralized Event Registration Platform`;
+            }
+          })
+          .catch(() => {});
+
+        const featRes = await apiFetch(`${API_BASE}/events/featured`);
+        const featJson = await featRes.json();
+        if (featJson.success && Array.isArray(featJson.data) && featJson.data.length > 0) {
+          renderCards(featJson.data, document.getElementById('featuredGrid'));
+        } else {
+          loadFallbackEvents('featuredGrid');
+        }
+
+        const closingRes = await apiFetch(`${API_BASE}/events/closing-soon`);
+        const closingJson = await closingRes.json();
+        if (closingJson.success && Array.isArray(closingJson.data) && closingJson.data.length > 0) {
+          renderCards(closingJson.data, document.getElementById('closingSoonGrid'));
+        } else {
+          loadFallbackEvents('closingSoonGrid');
+        }
+
+        apiFetch(`${API_BASE}/events?limit=1`, {}, { silent: true })
+          .then(r => r.json())
+          .then(json => {
+            if (json.total) {
+              const statEl = document.getElementById('statEventsCount');
+              if (window.CEH_UI) {
+                window.CEH_UI.animateCounter(statEl, Number(json.total), '+');
+              } else {
+                statEl.textContent = json.total + '+';
+              }
+            }
+          }).catch(() => {});
+
+      } catch (err) {
+        console.warn('Backend not yet ready, rendering local assets:', err);
+        loadFallbackEvents('featuredGrid');
+        loadFallbackEvents('closingSoonGrid');
       }
     }
 
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const isLight = document.documentElement.classList.toggle('light-mode');
-        localStorage.setItem('v2k26_theme', isLight ? 'light' : 'dark');
-        updateThemeIcon();
+    function esc(val) {
+      return window.CEH_UI
+        ? window.CEH_UI.escapeHtml(val)
+        : String(val ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function safePosterUrl(val) {
+      return window.CEH_UI ? window.CEH_UI.safeUrl(val, true) : '';
+    }
+
+    function renderCards(events, container) {
+      container.innerHTML = '';
+      const arrowSvg = getUiIcon('arrowRight', 'icon-xs', 'arrow');
+      events.slice(0, 6).forEach(ev => {
+        const title = esc(ev.title || ev.eventName);
+        const poster = safePosterUrl(ev.poster || ev.image);
+        const id = encodeURIComponent(String(ev._id || ''));
+        const card = document.createElement('div');
+        card.className = 'event-card interactive-card reveal-on-scroll';
+        card.innerHTML = `
+          <div class="card-poster">
+            ${poster ? `<img src="${esc(poster)}" alt="${title}" referrerpolicy="no-referrer" loading="lazy" decoding="async">` : getCategoryIconHtml(ev.category)}
+            <span class="badge-chip pill-badge cat">${esc(ev.category || 'Event')}</span>
+          </div>
+          <div class="card-content">
+            <div class="card-org">${esc(ev.organizer || 'MLRITM')}</div>
+            <h3 class="card-name">${title}</h3>
+            <p class="card-desc">${esc(ev.shortDescription || '')}</p>
+            <div class="card-footer">
+              <a href="event-details.html?id=${id}" class="btn-details">Details</a>
+              <a href="event-details.html?id=${id}" class="btn-register-quick arrow-nudge"><span>Register</span> ${arrowSvg}</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
       });
+      if (window.CEH_UI) window.CEH_UI.observeReveals(container);
     }
 
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'v2k26_theme') {
-        const isLight = e.newValue === 'light';
-        document.documentElement.classList.toggle('light-mode', isLight);
-        updateThemeIcon();
-      }
-    });
+    function loadFallbackEvents(containerId) {
+      const container = document.getElementById(containerId);
+      const arrowSvg = getUiIcon('arrowRight', 'icon-xs', 'arrow');
+      container.innerHTML = `
+        <div class="event-card interactive-card reveal-on-scroll">
+          <div class="card-poster">${getCategoryIconHtml('Hackathons')}<span class="badge-chip pill-badge cat">Hackathons</span></div>
+          <div class="card-content">
+            <div class="card-org">CSE Department</div>
+            <h3 class="card-name">HackSprint 2026: 24H Prototype Sprint</h3>
+            <p class="card-desc">Build real-world prototypes tackling AI, Decentralized Systems, and Smart Campus challenges.</p>
+            <div class="card-footer">
+              <a href="events.html" class="btn-details">Details</a>
+              <a href="events.html" class="btn-register-quick arrow-nudge"><span>Register</span> ${arrowSvg}</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-card interactive-card reveal-on-scroll">
+          <div class="card-poster">${getCategoryIconHtml('Coding Competitions')}<span class="badge-chip pill-badge cat">Coding Competitions</span></div>
+          <div class="card-content">
+            <div class="card-org">IT Department</div>
+            <h3 class="card-name">Code Clash: Algorithmic Championship</h3>
+            <p class="card-desc">Speed programming challenge with multi-language evaluation across dynamic programming.</p>
+            <div class="card-footer">
+              <a href="events.html" class="btn-details">Details</a>
+              <a href="events.html" class="btn-register-quick arrow-nudge"><span>Register</span> ${arrowSvg}</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-card interactive-card reveal-on-scroll">
+          <div class="card-poster">${getCategoryIconHtml('Project Competitions')}<span class="badge-chip pill-badge cat">Project Competitions</span></div>
+          <div class="card-content">
+            <div class="card-org">R&amp;D Cell</div>
+            <h3 class="card-name">Project Expo 2026: Innovation Showcase</h3>
+            <p class="card-desc">Exhibit your working prototypes, robotics kits, and patentable models to industry leaders.</p>
+            <div class="card-footer">
+              <a href="events.html" class="btn-details">Details</a>
+              <a href="events.html" class="btn-register-quick arrow-nudge"><span>Register</span> ${arrowSvg}</a>
+            </div>
+          </div>
+        </div>
+      `;
+      if (window.CEH_UI) window.CEH_UI.observeReveals(container);
+    }
 
-    window.addEventListener('focus', () => {
-      const storedTheme = localStorage.getItem('v2k26_theme');
-      const isLight = storedTheme === 'light';
-      if (document.documentElement.classList.contains('light-mode') !== isLight) {
-        document.documentElement.classList.toggle('light-mode', isLight);
-        updateThemeIcon();
-      }
-    });
-
-    // Initial check
-    updateThemeIcon();
+    document.addEventListener('DOMContentLoaded', initLandingPage);
   </script>
 </body>
 

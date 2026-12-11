@@ -1,0 +1,11 @@
+# Prevent Backend source code, secrets, and local dependencies from ever deploying to Vercel
+Backend/
+Backend/**
+.env
+.env.*
+*.env
+.git/
+.gitignore
+render.yaml
+README.md
+uploads/

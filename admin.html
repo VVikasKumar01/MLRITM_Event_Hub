@@ -3,112 +3,30 @@
 
 <head>
   <script>
-    if (localStorage.getItem('v2k26_theme') === 'light') {
-      document.documentElement.classList.add('light-mode');
+    if (localStorage.getItem('ceh_theme_mode') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
     }
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel — Valorous 2K26</title>
+  <meta name="description" content="College Events Hub Admin Dashboard — manage college events, inspect student and team registrations, review withdrawal requests, and export rosters.">
+  <title>Admin Dashboard — College Events Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/ui.js" defer></script>
   <style>
-    :root {
-      --neon-cyan: #00f5ff;
-      --neon-magenta: #ff00aa;
-      --neon-gold: #ffd700;
-      --neon-green: #00ff88;
-      --dark-bg: #020408;
-      --dark-surface: #060c14;
-      --dark-card: #0a1628;
-      --dark-sidebar: #080f1e;
-      --border-glow: rgba(0, 245, 255, 0.2);
-      --text-primary: #e8f4f8;
-      --text-muted: #7a9aaa;
-      --danger: #ff4444;
-      --success: #00ff88;
-      --logo-shadow: 0 0 20px var(--neon-cyan);
-      --btn-login-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-      --stats-card-hover-shadow: none;
-    }
-
-    :root.light-mode {
-      --neon-cyan: #007788;
-      --neon-magenta: #c00080;
-      --neon-gold: #b39200;
-      --neon-green: #009955;
-      --dark-bg: #f8fafc;
-      --dark-surface: #ffffff;
-      --dark-card: #f1f5f9;
-      --dark-sidebar: #e2e8f0;
-      --border-glow: rgba(0, 119, 136, 0.4);
-      --text-primary: #0f172a;
-      --text-muted: #475569;
-      --danger: #cc0000;
-      --success: #008000;
-      --grid-line: rgba(0, 119, 136, 0.1);
-      --logo-shadow: none;
-      --btn-login-shadow: none;
-      --stats-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: var(--dark-bg);
-      color: var(--text-primary);
-      font-family: 'Rajdhani', sans-serif;
-      min-height: 100vh;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border-glow);
-      color: var(--text-primary);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s;
-      font-size: 1.1rem;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 10px var(--neon-cyan);
-      transform: scale(1.1);
-    }
-
-    /* LOGIN SCREEN */
+    /* LOGIN OVERLAY */
     .login-screen {
       position: fixed;
       inset: 0;
-      background: var(--dark-bg);
+      background: var(--bg-surface);
       z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 20px;
     }
 
     .login-screen.hidden {
@@ -117,12 +35,15 @@
 
     .login-box {
       width: 100%;
-      max-width: 420px;
-      background: var(--dark-card);
-      border: 1px solid var(--neon-cyan);
-      padding: 48px 40px;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 34px;
       position: relative;
-      margin: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      z-index: 1;
     }
 
     .login-box::before {
@@ -131,96 +52,107 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: linear-gradient(to right, var(--neon-cyan), var(--neon-magenta));
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright), #0d9488);
     }
 
     .login-logo {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.4rem;
-      color: var(--neon-cyan);
-      text-shadow: var(--logo-shadow);
-      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-logo span {
+      color: var(--accent);
     }
 
     .login-sub {
-      font-family: 'Share Tech Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 3px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin-bottom: 36px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
     }
 
     .login-group {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .login-group label {
       display: block;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 3px;
-      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
       margin-bottom: 6px;
     }
 
     .login-group input {
       width: 100%;
-      background: rgba(0, 245, 255, 0.04);
-      border: 1px solid var(--border-glow);
+      background: var(--bg-input-alt);
+      border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      padding: 12px 16px;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1rem;
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      border-radius: 8px;
       outline: none;
-      transition: border-color 0.3s;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
     .login-group input:focus {
-      border-color: var(--neon-cyan);
+      background: var(--bg-input);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
     }
 
     .btn-login {
       width: 100%;
-      background: var(--neon-cyan);
-      color: var(--dark-bg);
-      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: var(--text-on-accent);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 14px;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      cursor: pointer;
-      transition: all 0.3s;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      border-radius: 9px;
       margin-top: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -6px rgba(3, 105, 161, 0.45);
     }
 
     .btn-login:hover {
-      background: var(--neon-gold);
-      box-shadow: var(--btn-login-shadow);
-    }
-
-    .login-hint {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      text-align: center;
-      margin-top: 16px;
-      opacity: 0.6;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      transform: translateY(-1px);
     }
 
     .login-err {
-      color: var(--danger);
-      font-size: 0.85rem;
-      margin-top: 8px;
+      color: var(--danger-text);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      margin-top: 10px;
       display: none;
+      font-family: var(--font-mono);
     }
 
     /* DASHBOARD LAYOUT */
     .dashboard {
       display: flex;
       min-height: 100vh;
+      padding-top: 64px;
       position: relative;
       z-index: 1;
     }
@@ -232,1218 +164,1782 @@
     /* SIDEBAR */
     .sidebar {
       width: 260px;
-      background: var(--dark-sidebar);
-      border-right: 1px solid var(--border-glow);
-      padding: 32px 0;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 24px 14px;
       display: flex;
       flex-direction: column;
       position: fixed;
-      top: 0;
+      top: 64px;
       bottom: 0;
       left: 0;
+      z-index: 50;
     }
 
-    .sidebar-logo {
-      padding: 0 24px 32px;
-      border-bottom: 1px solid var(--border-glow);
-      margin-bottom: 24px;
+    .sidebar-brand {
+      padding: 0 12px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    .sidebar-logo .logo-main {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.1rem;
-      color: var(--neon-cyan);
-      text-shadow: var(--logo-shadow);
+    .sidebar-brand .name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
     }
 
-    .sidebar-logo .logo-sub {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 3px;
+    .sidebar-brand .name span {
+      color: var(--accent);
+    }
+
+    .sidebar-brand .tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       margin-top: 4px;
+      text-transform: uppercase;
     }
 
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 24px;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 4px;
       cursor: pointer;
-      transition: all 0.2s;
       color: var(--text-muted);
-      font-family: 'Rajdhani', sans-serif;
+      font-family: var(--font-body);
       font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
+      font-size: 0.94rem;
+      border-radius: 8px;
+      transition: all 0.2s;
     }
 
-    .nav-item:hover,
+    .nav-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
     .nav-item.active {
-      background: rgba(0, 245, 255, 0.06);
-      color: var(--neon-cyan);
-      border-right: 2px solid var(--neon-cyan);
-    }
-
-    .nav-item .icon {
-      font-size: 1.1rem;
-      width: 24px;
-      text-align: center;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
     }
 
     .sidebar-footer {
       margin-top: auto;
-      padding: 24px;
-      border-top: 1px solid var(--border-glow);
+      padding: 18px 8px 4px;
+      border-top: 1px solid var(--border);
     }
 
     .btn-logout {
       width: 100%;
-      background: transparent;
-      border: 1px solid var(--danger);
-      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
       padding: 10px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: all 0.3s;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 8px;
+      text-transform: uppercase;
     }
 
     .btn-logout:hover {
       background: var(--danger);
-      color: #fff;
+      color: #ffffff;
+      border-color: var(--danger);
     }
 
-    /* MAIN */
+    /* MOBILE ADMIN NAV BAR */
+    .mobile-admin-tabs {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    /* MAIN CONTENT */
     .main-content {
       margin-left: 260px;
       flex: 1;
-      padding: 40px;
-      min-height: 100vh;
+      min-width: 0;
+      padding: 28px clamp(16px, 4vw, 40px) 48px;
+      min-height: calc(100vh - 64px);
     }
 
-    .top-bar {
+    .page-title-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 40px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .page-heading {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.6rem;
+    .top-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    .page-heading .hl {
-      color: var(--neon-cyan);
+    .top-heading span {
+      color: var(--accent);
     }
 
-    .admin-badge {
-      background: rgba(0, 245, 255, 0.1);
-      border: 1px solid var(--border-glow);
-      padding: 8px 16px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      color: var(--neon-cyan);
-    }
-
-    /* STAT CARDS */
+    /* STATS CARDS */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
     .stat-card {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 24px;
+      padding: 22px;
+      border-radius: var(--radius-md);
       position: relative;
       overflow: hidden;
-      transition: all 0.3s;
     }
 
-    .stat-card:hover {
-      border-color: var(--neon-cyan);
-      transform: translateY(-2px);
-      box-shadow: var(--stats-card-hover-shadow);
-    }
-
-    .stat-card::after {
+    .stat-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
+      height: 3px;
+      background: var(--accent-strip, var(--accent));
     }
 
-    .stat-card.cyan::after {
-      background: linear-gradient(to right, var(--neon-cyan), transparent);
-    }
-
-    .stat-card.magenta::after {
-      background: linear-gradient(to right, var(--neon-magenta), transparent);
-    }
-
-    .stat-card.gold::after {
-      background: linear-gradient(to right, var(--neon-gold), transparent);
-    }
-
-    .stat-card.green::after {
-      background: linear-gradient(to right, var(--neon-green), transparent);
-    }
-
-    .stat-icon {
-      font-size: 2rem;
+    .stat-card .stat-icon-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--accent-strip, var(--accent));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 12px;
     }
 
-    .stat-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: var(--text-primary);
+    .stat-card .val {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
       line-height: 1;
-    }
-
-    .stat-label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    /* PANEL */
-    .panel-card {
-      background: var(--dark-card);
-      border: 1px solid var(--border-glow);
-      padding: 32px;
-      margin-bottom: 28px;
-    }
-
-    .panel-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--neon-cyan);
-      text-transform: uppercase;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .panel-title::before {
-      content: '';
-      width: 3px;
-      height: 16px;
-      background: var(--neon-cyan);
-      flex-shrink: 0;
-    }
-
-    /* FORM */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 3px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      background: rgba(0, 245, 255, 0.03);
-      border: 1px solid var(--border-glow);
       color: var(--text-primary);
-      padding: 10px 14px;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.3s;
-      resize: vertical;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--neon-cyan);
-    }
-
-    .form-group select option {
-      background: var(--dark-card);
-    }
-
-    .form-group textarea {
-      min-height: 80px;
-    }
-
-    .form-actions {
-      display: flex;
-      gap: 12px;
+    .stat-card .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
       margin-top: 8px;
     }
 
-    .btn-save {
-      background: var(--neon-cyan);
-      color: var(--dark-bg);
-      border: none;
-      padding: 12px 28px;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: all 0.3s;
+    .analytics-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
     }
 
-    .btn-save:hover {
-      background: var(--neon-gold);
-    }
-
-    .btn-cancel {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border-glow);
-      padding: 12px 28px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .btn-cancel:hover {
-      border-color: var(--text-muted);
-      color: var(--text-primary);
-    }
-
-    /* EVENTS TABLE */
-    .events-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .events-table th {
-      text-align: left;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 3px;
-      color: var(--text-muted);
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border-glow);
-    }
-
-    .events-table td {
-      padding: 12px;
-      border-bottom: 1px solid rgba(0, 245, 255, 0.06);
-      font-size: 0.9rem;
-      vertical-align: middle;
-    }
-
-    .events-table tr:hover td {
-      background: rgba(0, 245, 255, 0.02);
-    }
-
-    .dept-tag {
-      display: inline-block;
-      background: rgba(0, 245, 255, 0.1);
-      border: 1px solid rgba(0, 245, 255, 0.3);
-      color: var(--neon-cyan);
-      padding: 2px 10px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-    }
-
-    .action-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-edit {
-      background: transparent;
-      border: 1px solid var(--neon-gold);
-      color: var(--neon-gold);
-      padding: 6px 12px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-edit:hover {
-      background: var(--neon-gold);
-      color: var(--dark-bg);
-    }
-
-    .btn-del {
-      background: transparent;
-      border: 1px solid var(--danger);
-      color: var(--danger);
-      padding: 6px 12px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-del:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-add-event {
-      background: transparent;
-      border: 1px solid var(--neon-green);
-      color: var(--neon-green);
-      padding: 10px 20px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: all 0.3s;
-      float: right;
-    }
-
-    .btn-add-event:hover {
-      background: var(--neon-green);
-      color: var(--dark-bg);
-    }
-
-    /* TABS */
-    .tab-row {
-      display: flex;
-      border-bottom: 1px solid var(--border-glow);
-      margin-bottom: 32px;
-    }
-
-    .tab {
-      padding: 12px 24px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      cursor: pointer;
-      color: var(--text-muted);
-      border-bottom: 2px solid transparent;
-      transition: all 0.3s;
-      text-transform: uppercase;
-    }
-
-    .tab:hover {
-      color: var(--text-primary);
-    }
-
-    .tab.active {
-      color: var(--neon-cyan);
-      border-bottom-color: var(--neon-cyan);
-    }
-
+    /* PANELS */
     .tab-panel {
       display: none;
     }
 
     .tab-panel.active {
       display: block;
+      animation: fadeSlideDown 0.22s ease-out;
     }
 
-    /* REGISTRATIONS */
-    .reg-table {
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(18px, 3vw, 28px);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title::before {
+      content: '';
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* ACTION BUTTONS */
+    .btn-action-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: var(--text-on-accent);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      border-radius: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px -4px rgba(3, 105, 161, 0.35);
+    }
+
+    .btn-action-primary:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-action-export {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      padding: 9px 16px;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-action-export:hover {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+      transform: translateY(-1px);
+    }
+
+    /* TABLES */
+    .table-responsive {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .data-table {
       width: 100%;
       border-collapse: collapse;
-    }
-
-    .reg-table th {
-      text-align: left;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 3px;
-      color: var(--text-muted);
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border-glow);
-    }
-
-    .reg-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(0, 245, 255, 0.06);
       font-size: 0.9rem;
     }
 
-    .reg-table tr:hover td {
-      background: rgba(0, 245, 255, 0.02);
+    .data-table th {
+      text-align: left;
+      background: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .toast {
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: var(--bg-surface);
+    }
+
+    .table-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+    }
+
+    .table-badge.pub {
+      background: var(--success-soft);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .table-badge.draft {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    .table-badge.closed {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .table-badge.warn {
+      background: var(--warm-soft);
+      color: var(--warm-text);
+      border: 1px solid var(--warm-border);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--warm);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      display: none;
+    }
+
+    .nav-badge.show {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-tbl {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-right: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .btn-tbl:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-tbl.del:hover {
+      border-color: var(--danger);
+      color: var(--danger-text);
+      background: var(--danger-soft);
+    }
+
+    /* FILTER BAR INSIDE PANELS */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-bar input,
+    .filter-bar select,
+    .inline-search-input {
+      background: var(--bg-input-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 9px 13px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .filter-bar input:focus,
+    .filter-bar select:focus,
+    .inline-search-input:focus {
+      background: var(--bg-input);
+      border-color: var(--accent-bright);
+    }
+
+    .filter-bar select option {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    /* FORM STYLES */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-input-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 10px 13px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      background: var(--bg-input);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .form-group select option {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .form-group textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .bm-row-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bm-row-card input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .bm-row-card input.bm-code {
+      width: 78px;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
       position: fixed;
-      bottom: 32px;
-      right: 32px;
-      background: var(--neon-green);
-      color: var(--dark-bg);
-      padding: 14px 24px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
+      inset: 0;
+      background: var(--bg-modal-backdrop);
       z-index: 500;
-      transform: translateY(80px);
-      opacity: 0;
-      transition: all 0.3s;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+      padding: 30px 16px;
     }
 
-    .toast.show {
-      transform: translateY(0);
+    .modal-overlay.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-inner {
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      padding: 20px 26px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-content-area {
+      padding: 24px 26px 30px;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-toast);
+      color: var(--text-toast);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      z-index: 600;
+      transition: all 0.3s;
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+    }
+
+    #toast.show {
       opacity: 1;
     }
 
-    @media(max-width:900px) {
-      .stats-row {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .sidebar {
-        display: none;
-      }
-
-      .main-content {
-        margin-left: 0;
-        padding: 20px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .mobile-admin-tabs { display: flex; }
+      .main-content { margin-left: 0; padding: 20px 16px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
-  <script>
-    if (localStorage.getItem('v2k26_theme') === 'light') {
-      document.documentElement.classList.add('light-mode');
-    }
-  </script>
 </head>
 
-<body>
+<body class="admin-page">
 
-  <!-- LOGIN -->
+  <!-- GLASSMORPHISM TOP NAVBAR -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </span>
+      <span>COLLEGE<span class="accent-word">EVENTS</span> ADMIN</span>
+    </a>
+
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme"></button>
+      <a href="index.html" target="_blank" class="nav-btn">
+        <span>Preview Site</span>
+        <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <button class="nav-btn nav-btn-admin" onclick="doAdminLogout()" id="navLogoutBtn" style="display:none;">
+        <span>Logout</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ADMIN LOGIN OVERLAY -->
   <div class="login-screen" id="loginScreen">
-    <div class="login-box">
-      <div class="login-logo">VALOROUS 2K26</div>
+    <div class="login-box hero-enter">
+      <div class="login-logo">
+        <span class="nav-logo-mark">
+          <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>COLLEGE <span>EVENTS</span> HUB</div>
+      </div>
+      <div class="login-sub">Administrative Gateway</div>
       <div class="login-group">
-        <label>Username</label>
-        <input type="text" id="loginUser" placeholder="admin">
+        <label>Admin Username</label>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
       </div>
       <div class="login-group">
         <label>Password</label>
-        <input type="password" id="loginPass" placeholder="password" onkeydown="if(event.key==='Enter')doLogin()">
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAdminLogin()">
       </div>
-      <div class="login-err" id="loginErr">⚠ Invalid credentials</div>
-      <button class="btn-login" onclick="doLogin()">LOGIN →</button>
+      <div class="login-err" id="loginErr">Invalid credentials</div>
+      <button type="button" class="btn-login arrow-nudge" id="btnLogin" onclick="doAdminLogin()">
+        <span>LOGIN TO DASHBOARD</span>
+        <span class="arrow">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </button>
     </div>
   </div>
 
-  <!-- DASHBOARD -->
+  <!-- DASHBOARD CONTAINER -->
   <div class="dashboard hidden" id="dashboard">
     <!-- SIDEBAR -->
     <aside class="sidebar">
-      <div class="sidebar-logo">
-        <div class="logo-main">VALOROUS 2K26</div>
+      <div class="sidebar-brand">
+        <div class="name">COLLEGE<span>HUB</span></div>
+        <div class="tag">Admin Management</div>
       </div>
-      <div class="nav-item active" onclick="showTab('overview',this)"><span class="icon">📊</span> Overview</div>
-      <div class="nav-item" onclick="showTab('events',this)"><span class="icon">⚡</span> Events</div>
-      <div class="nav-item" onclick="showTab('registrations',this)"><span class="icon">📋</span> Registrations</div>
-      <div class="nav-item" onclick="showTab('analytics',this)"><span class="icon">📈</span> Analytics</div>
+      <div class="nav-item active" data-tab="overview" onclick="switchTab('overview')">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+        <span>Overview &amp; Stats</span>
+      </div>
+      <div class="nav-item" data-tab="events" onclick="switchTab('events')">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Event Management</span>
+      </div>
+      <div class="nav-item" data-tab="registrations" onclick="switchTab('registrations')">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        <span>Registrations</span>
+      </div>
+      <div class="nav-item" data-tab="withdrawals" onclick="switchTab('withdrawals')">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>
+        <span>Withdrawals</span>
+        <span class="nav-badge" id="withdrawBadge">0</span>
+      </div>
+      <div class="nav-item" data-tab="branches" onclick="switchTab('branches')">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+        <span>Branch Mapping</span>
+      </div>
       <div class="sidebar-footer">
-        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+        <button class="btn-logout" onclick="doAdminLogout()">Logout</button>
       </div>
     </aside>
 
-    <!-- MAIN -->
-    <div class="main-content">
-      <div class="top-bar">
-        <div class="page-heading">Admin <span class="hl">Dashboard</span></div>
-        <div style="display:flex; gap:16px; align-items:center;">
-          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
-            <script>document.write(localStorage.getItem('v2k26_theme') === 'light' ? '🌙' : '☀️')</script>
-            <noscript>☀️</noscript>
-          </button>
-          <div class="admin-badge">● ADMIN LOGGED IN</div>
-        </div>
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+      <div class="page-title-bar">
+        <h1 class="top-heading">Centralized <span>Admin Dashboard</span></h1>
       </div>
 
-      <!-- OVERVIEW TAB -->
+      <!-- MOBILE TAB NAVIGATION -->
+      <div class="mobile-admin-tabs">
+        <button class="mobile-tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button class="mobile-tab-btn" data-tab="events" onclick="switchTab('events')">Events</button>
+        <button class="mobile-tab-btn" data-tab="registrations" onclick="switchTab('registrations')">Registrations</button>
+        <button class="mobile-tab-btn" data-tab="withdrawals" onclick="switchTab('withdrawals')">Withdrawals</button>
+        <button class="mobile-tab-btn" data-tab="branches" onclick="switchTab('branches')">Branch Mapping</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW & ANALYTICS -->
       <div class="tab-panel active" id="tab-overview">
         <div class="stats-row">
-          <div class="stat-card cyan">
-            <div class="stat-icon">⚡</div>
-            <div class="stat-num" id="totalEvents">27</div>
-            <div class="stat-label">Total Events</div>
+          <div class="stat-card interactive-card" style="--accent-strip:var(--accent)">
+            <div class="stat-icon-pill">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="val" id="statTotalEvents">0</div>
+            <div class="lbl">Total Events</div>
           </div>
-          <div class="stat-card magenta">
-            <div class="stat-icon">📋</div>
-            <div class="stat-num" id="totalRegs">0</div>
-            <div class="stat-label">Registrations</div>
+          <div class="stat-card interactive-card" style="--accent-strip:var(--success)">
+            <div class="stat-icon-pill">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
+            <div class="val" id="statActiveEvents">0</div>
+            <div class="lbl">Active / Published</div>
           </div>
-          <div class="stat-card gold">
-            <div class="stat-icon">🏛️</div>
-            <div class="stat-num">9</div>
-            <div class="stat-label">Departments</div>
+          <div class="stat-card interactive-card" style="--accent-strip:var(--warm)">
+            <div class="stat-icon-pill">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+            </div>
+            <div class="val" id="statTotalRegistrations">0</div>
+            <div class="lbl">Total Submissions</div>
           </div>
-          <div class="stat-card green">
-            <div class="stat-icon">🏆</div>
-            <div class="stat-num">₹30K+</div>
-            <div class="stat-label">Prize Pool</div>
+          <div class="stat-card interactive-card" style="--accent-strip:var(--accent-bright)">
+            <div class="stat-icon-pill">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="val" id="statTotalStudentsHeadcount">0</div>
+            <div class="lbl">Total Students (Headcount)</div>
+          </div>
+          <div class="stat-card interactive-card" style="--accent-strip:#0d9488">
+            <div class="stat-icon-pill">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div class="val" id="statTotalTeams">0</div>
+            <div class="lbl">Registered Teams</div>
+          </div>
+          <div class="stat-card interactive-card" style="--accent-strip:var(--danger);cursor:pointer;" onclick="switchTab('withdrawals')">
+            <div class="stat-icon-pill">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>
+            </div>
+            <div class="val" id="statPendingWithdrawals">0</div>
+            <div class="lbl">Pending Withdrawals</div>
           </div>
         </div>
 
-        <div class="panel-card">
-          <div class="panel-title">Recent Registrations</div>
-          <table class="reg-table">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Event</th>
-                <th>College</th>
-                <th>Time</th>
-              </tr>
-            </thead>
-            <tbody id="recentRegsTbody">
-              <tr>
-                <td colspan="5"
-                  style="text-align:center;color:var(--text-muted);padding:20px;font-family:'Share Tech Mono',monospace;font-size:0.75rem;">
-                  No registrations yet</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="analytics-split">
+          <div class="panel-card">
+            <div class="panel-title">Branch Participation Breakdown</div>
+            <div id="branchBreakdownList" style="margin-top:16px;"></div>
+          </div>
 
-        <div class="panel-card">
-          <div class="panel-title">Registrations by Department</div>
-          <div id="deptChart" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;height:150px;"></div>
+          <div class="panel-card">
+            <div class="panel-title">Academic Year Distribution</div>
+            <div id="yearBreakdownList" style="margin-top:16px;"></div>
+          </div>
         </div>
       </div>
 
-      <!-- EVENTS TAB -->
+      <!-- TAB 2: EVENT MANAGEMENT -->
       <div class="tab-panel" id="tab-events">
-        <div class="panel-card" id="addEventCard">
-          <div class="panel-title" style="justify-content:space-between">
-            <span>Add / Edit Event</span>
-            <button class="btn-add-event" onclick="resetForm()">+ New Event</button>
+        <div class="panel-card" id="eventFormPanel">
+          <div class="panel-header">
+            <div class="panel-title" id="formHeaderTitle">Create / Edit Event</div>
+            <button class="btn-action-primary" onclick="resetEventForm()">
+              <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              <span>New Event</span>
+            </button>
           </div>
+
+          <input type="hidden" id="formEventId">
+
           <div class="form-grid">
-            <div class="form-group"><label>Event Name *</label><input type="text" id="evName"
-                placeholder="e.g. Code Clash"></div>
-            <div class="form-group"><label>Department *</label>
-              <select id="evDept">
-                <option value="">Select Department</option>
-                <option>CSE</option>
-                <option>IT</option>
-                <option>CSD</option>
-                <option>CSM</option>
-                <option>CSC</option>
-                <option>ECE</option>
-                <option>EEE</option>
-                <option>MECH</option>
-                <option>CIVIL</option>
-                <option>MBA</option>
-                <option>PACE</option>
+            <div class="form-group">
+              <label>Event Title *</label>
+              <input type="text" id="evTitle" placeholder="e.g. HackSprint 2026: 24H AI Hackathon" required>
+            </div>
+            <div class="form-group">
+              <label>Event Category *</label>
+              <select id="evCategory">
+                <option>Technical Events</option>
+                <option>Hackathons</option>
+                <option>Coding Competitions</option>
+                <option>Workshops</option>
+                <option>Cultural Events</option>
+                <option>Sports Events</option>
+                <option>Seminars and Conferences</option>
+                <option>Project Competitions</option>
+                <option>External College Events</option>
+                <option>Other Events</option>
               </select>
             </div>
           </div>
+
           <div class="form-grid">
-            <div class="form-group"><label>Date *</label><input type="text" id="evDate"
-                placeholder="e.g. April 15, 2026"></div>
-            <div class="form-group"><label>Venue *</label><input type="text" id="evVenue"
-                placeholder="e.g. Lab Block 3, Room 305"></div>
-          </div>
-          <div class="form-grid">
-            <div class="form-group"><label>Registration Fee</label><input type="text" id="evPrize"
-                placeholder="e.g. ₹100">
+            <div class="form-group">
+              <label>Organizing Department / Institution *</label>
+              <input type="text" id="evOrganizer" placeholder="e.g. Department of CSE · MLRITM" required>
             </div>
-            <div class="form-group"><label>Coordinator</label><input type="text" id="evCoord"
-                placeholder="e.g. Dr. Priya Sharma"></div>
-          </div>
-          <div class="form-grid">
-            <div class="form-group"><label>Contact</label><input type="text" id="evContact"
-                placeholder="+91 00000 00000"></div>
-            <div class="form-group"><label>Event Type *</label>
-              <select id="evType">
-                <option value="">Select Type</option>
-                <option value="Technical">Technical</option>
-                <option value="Non-Technical">Non-Technical</option>
+            <div class="form-group">
+              <label>Delivery Mode</label>
+              <select id="evMode">
+                <option value="Offline">Offline Campus</option>
+                <option value="Online">Online / Virtual</option>
+                <option value="Hybrid">Hybrid</option>
               </select>
             </div>
           </div>
+
           <div class="form-grid">
-            <div class="form-group"><label>Image URL (optional)</label><input type="url" id="evImage"
-                placeholder="https://example.com/image.jpg"></div>
-            <div class="form-group"><label>Short Description *</label><textarea id="evShortDesc"
-                placeholder="Brief one-line description"></textarea></div>
-            <div class="form-group"><label>Full Description *</label><textarea id="evFullDesc"
-                placeholder="Detailed description of the event"></textarea></div>
-            <div class="form-group"><label>Rules (one per line)</label><textarea id="evRules"
-                placeholder="Rule 1&#10;Rule 2&#10;Rule 3" style="min-height:100px"></textarea></div>
-            <input type="hidden" id="evEditId">
-            <div class="form-actions">
-              <button class="btn-save" onclick="saveEvent()">SAVE EVENT</button>
-              <button class="btn-cancel" onclick="resetForm()">RESET</button>
+            <div class="form-group">
+              <label>Event Date &amp; Timing *</label>
+              <input type="text" id="evDate" placeholder="e.g. April 15, 2026 (10:00 AM)" required>
             </div>
+            <div class="form-group">
+              <label>Registration Deadline (ISO or Date String) *</label>
+              <input type="text" id="evDeadline" placeholder="e.g. 2026-04-12T23:59:00" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Participation Type *</label>
+              <select id="evParticipationType" onchange="toggleTeamSizeInputs()">
+                <option value="Individual">Individual Entry</option>
+                <option value="Team">Team Entry</option>
+              </select>
+            </div>
+            <div class="form-group" id="teamSizeWrap" style="display:none;">
+              <label>Team Size Limits (Min – Max)</label>
+              <div style="display:flex;gap:10px;">
+                <input type="number" id="evMinTeam" placeholder="Min" min="1" value="2">
+                <input type="number" id="evMaxTeam" placeholder="Max" min="1" value="4">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Original External Registration URL (Google Form / Portal)</label>
+              <input type="url" id="evOriginalUrl" placeholder="https://docs.google.com/forms/...">
+            </div>
+            <div class="form-group">
+              <label>Official Event Website</label>
+              <input type="url" id="evOfficialWebsite" placeholder="https://www.mlritm.ac.in">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Venue / Location *</label>
+              <input type="text" id="evVenue" placeholder="e.g. Central Auditorium, MLRITM" required>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="evStatus">
+                <option value="Published">Published (Public)</option>
+                <option value="Draft">Draft (Hidden)</option>
+                <option value="Completed">Completed</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Prize Pool / Awards</label>
+              <input type="text" id="evPrize" placeholder="e.g. ₹25,000 Total Prize">
+            </div>
+            <div class="form-group">
+              <label>Event Poster Image URL</label>
+              <input type="url" id="evPoster" placeholder="https://images.unsplash.com/...">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Short Description (Displays on Cards) *</label>
+            <input type="text" id="evShortDesc" placeholder="Concise 1-2 sentence summary" required>
+          </div>
+
+          <div class="form-group">
+            <label>Full Detailed Description</label>
+            <textarea id="evFullDesc" placeholder="Complete event briefing, tracks, timeline..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Rules &amp; Guidelines (One rule per line)</label>
+            <textarea id="evRules" placeholder="Teams must consist of 2 to 4 members&#10;Bring your college ID card"></textarea>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+            <button type="button" class="btn-action-primary arrow-nudge" onclick="saveEventData()">
+              <span>Save Event</span>
+              <span class="arrow">
+                <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="button" class="btn-tbl" onclick="resetEventForm()" style="padding:10px 18px;font-size:0.86rem;">Clear / Cancel</button>
           </div>
         </div>
 
+        <!-- EVENTS DIRECTORY TABLE -->
         <div class="panel-card">
-          <div class="panel-title">All Events</div>
-          <div style="overflow-x:auto">
-            <table class="events-table" id="eventsTable">
+          <div class="panel-header">
+            <div class="panel-title">All Registered Events</div>
+            <input type="text" id="eventTableSearch" class="inline-search-input" placeholder="Filter by title..." oninput="renderEventsTable()">
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Event</th>
-                  <th>Dept</th>
-                  <th>Date</th>
-                  <th>Venue</th>
-                  <th>Prize</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Mode</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody id="eventsTbody"></tbody>
+              <tbody id="eventsTableBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- REGISTRATIONS TAB -->
+      <!-- TAB 3: REGISTRATIONS MANAGEMENT -->
       <div class="tab-panel" id="tab-registrations">
         <div class="panel-card">
-          <div class="panel-title">All Registrations</div>
-          <div style="overflow-x:auto">
-            <table class="reg-table" id="regTable">
+          <div class="panel-header">
+            <div class="panel-title">Student &amp; Team Registrations</div>
+            <button class="btn-action-export" onclick="exportRegistrationsCsv()">
+              <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Export to Excel / CSV</span>
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="regSearchInput" placeholder="Search student name or roll..." oninput="loadRegistrationsTable()">
+            <select id="regEventFilter" onchange="loadRegistrationsTable()">
+              <option value="">All Events</option>
+            </select>
+            <select id="regBranchFilter" onchange="loadRegistrationsTable()">
+              <option value="">All Branches</option>
+              <option value="CSE">CSE</option>
+              <option value="CSD">CSD</option>
+              <option value="CSM">CSM</option>
+              <option value="CSC">CSC</option>
+              <option value="IT">IT</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="MECH">MECH</option>
+              <option value="Civil">Civil</option>
+            </select>
+            <select id="regYearFilter" onchange="loadRegistrationsTable()">
+              <option value="">All Years</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="PG / MBA">PG / MBA</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
               <thead>
                 <tr>
-                  <th>#</th>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>College</th>
-                  <th>Dept</th>
-                  <th>Year</th>
+                  <th>Ref ID</th>
                   <th>Event</th>
-                  <th>Time</th>
+                  <th>Format</th>
+                  <th>Leader / Student</th>
+                  <th>Roll No</th>
+                  <th>Branch</th>
+                  <th>Members</th>
+                  <th>External URL</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
-              <tbody id="regsTbody">
-                <tr>
-                  <td colspan="9"
-                    style="text-align:center;color:var(--text-muted);padding:20px;font-family:'Share Tech Mono',monospace;font-size:0.75rem;">
-                    No registrations yet</td>
-                </tr>
-              </tbody>
+              <tbody id="regsTableBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- ANALYTICS TAB -->
-      <div class="tab-panel" id="tab-analytics">
-        <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
-          <div class="stat-card cyan">
-            <div class="stat-icon">📅</div>
-            <div class="stat-num">March 16</div>
-            <div class="stat-label">Fest Day 1</div>
-          </div>
-          <div class="stat-card magenta">
-            <div class="stat-icon">🎯</div>
-            <div class="stat-num">30+</div>
-            <div class="stat-label">Events Planned</div>
-          </div>
-          <div class="stat-card green">
-            <div class="stat-icon">👥</div>
-            <div class="stat-num" id="uniqueColleges">0</div>
-            <div class="stat-label">Colleges Registered</div>
-          </div>
-        </div>
+      <!-- TAB 4: WITHDRAWAL & CANCELLATION REQUESTS -->
+      <div class="tab-panel" id="tab-withdrawals">
         <div class="panel-card">
-          <div class="panel-title">Events per Department</div>
-          <div id="analyticsChart" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;"></div>
-        </div>
-        <div class="panel-card">
-          <div class="panel-title">Quick Stats</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="quickStats"></div>
+          <div class="panel-header">
+            <div class="panel-title">Student Cancellation &amp; Withdrawal Requests</div>
+            <select id="withdrawFilter" onchange="renderWithdrawalsTable()" style="background:var(--bg-input-alt);border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--text-primary);padding:8px 12px;font-family:var(--font-body);font-size:0.86rem;">
+              <option value="Pending">Pending Review Only</option>
+              <option value="Completed">Completed Withdrawals</option>
+              <option value="ALL">All Requests (Pending &amp; Completed)</option>
+            </select>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:18px;">
+            Review student cancellation reasons submitted from the withdrawal portal. Completing a withdrawal marks the registration cancelled, frees the event seat, and notifies the student.
+          </p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Event</th>
+                  <th>Applicant</th>
+                  <th>Withdrawal Reason</th>
+                  <th>Requested On</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="withdrawalsTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="toast" id="toast"></div>
-
-    <script>
-      // ─── API CONFIG ───
-      const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
-        ? "http://localhost:5000/api"
-        : "https://valorous-2k26.onrender.com/api";
-      const IMG_BASE = API_BASE.replace('/api', '');
-      let JWT_TOKEN = sessionStorage.getItem('v2k26_token') || null;
-      let adminEvents = [];
-      let registrations = [];
-
-      // ─── IMAGE URL HELPER ───
-      function fixImageUrl(url) {
-        if (!url) return '';
-        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^\/]+)/);
-        if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-        const openMatch = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
-        if (openMatch) return `https://lh3.googleusercontent.com/d/${openMatch[1]}`;
-        return url;
-      }
-
-      // ─── LOGIN ───
-      async function doLogin() {
-        const u = document.getElementById('loginUser').value.trim();
-        const p = document.getElementById('loginPass').value.trim();
-        const btn = document.querySelector('.btn-login');
-        btn.textContent = 'LOGGING IN...';
-
-        try {
-          const res = await fetch(`${API_BASE}/admin/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: u, password: p }),
-            signal: AbortSignal.timeout(4000)
-          });
-          const json = await res.json();
-          if (res.ok && json.token) {
-            JWT_TOKEN = json.token;
-            sessionStorage.setItem('v2k26_token', JWT_TOKEN);
-            showDashboard();
-            showToast('✅ Login successful');
-            return;
-          }
-          document.getElementById('loginErr').style.display = 'block';
-          document.getElementById('loginErr').textContent = json.message || '⚠ Invalid credentials';
-        } catch {
-          document.getElementById('loginErr').style.display = 'block';
-          document.getElementById('loginErr').textContent = '⚠ Cannot reach server.';
-        }
-        btn.textContent = 'LOGIN →';
-      }
-
-      document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-
-      function showDashboard() {
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('dashboard').classList.remove('hidden');
-        document.querySelector('.btn-login').textContent = 'LOGIN →';
-        loadAll();
-      }
-
-      function logout() {
-        JWT_TOKEN = null;
-        sessionStorage.removeItem('v2k26_token');
-        adminEvents = [];
-        registrations = [];
-        document.getElementById('dashboard').classList.add('hidden');
-        document.getElementById('loginScreen').classList.remove('hidden');
-        document.getElementById('loginErr').style.display = 'none';
-      }
-
-      // ─── HEADERS ───
-      function authHeaders() {
-        return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${JWT_TOKEN}` };
-      }
-
-      // ─── LOAD ALL DATA ───
-      async function loadAll() {
-        await Promise.all([loadEvents(), loadRegistrations()]);
-        refreshOverview();
-      }
-
-      // ─── LOAD EVENTS ───
-      async function loadEvents() {
-        if (JWT_TOKEN === 'offline') {
-          const stored = localStorage.getItem('v2k26_admin_events');
-          adminEvents = stored ? JSON.parse(stored) : getDefaultEvents();
-          return;
-        }
-        try {
-          const res = await fetch(`${API_BASE}/events`, { headers: authHeaders() });
-          const json = await res.json();
-          adminEvents = json.data.map(ev => ({
-            ...ev,
-            id: ev._id,
-            dept: ev.department,
-            name: ev.eventName,
-            shortDesc: ev.shortDescription,
-            fullDesc: ev.fullDescription,
-          }));
-        } catch {
-          const stored = localStorage.getItem('v2k26_admin_events');
-          adminEvents = stored ? JSON.parse(stored) : getDefaultEvents();
-          showToast('⚠ Using offline data');
-        }
-      }
-
-      // ─── LOAD REGISTRATIONS ───
-      async function loadRegistrations() {
-        if (JWT_TOKEN === 'offline') {
-          registrations = JSON.parse(localStorage.getItem('v2k26_offline_regs') || '[]');
-          return;
-        }
-        try {
-          const res = await fetch(`${API_BASE}/registrations`, { headers: authHeaders() });
-          const json = await res.json();
-          registrations = json.data.map(r => ({
-            ...r,
-            time: r.createdAt ? new Date(r.createdAt).toLocaleString() : '—'
-          }));
-        } catch {
-          registrations = JSON.parse(localStorage.getItem('v2k26_offline_regs') || '[]');
-        }
-      }
-
-      function getDefaultEvents() {
-        return [
-          { id: '1', dept: 'CSE', name: 'Code Clash', emoji: '💻', shortDesc: 'Competitive programming.', fullDesc: 'Intense algorithmic programming contest.', rules: ['Teams of 1-2', '2 hours'], date: 'April 15, 2026', venue: 'Lab Block 3, Room 305', prize: '₹10,000', coordinator: 'Dr. Priya Sharma', contact: '+91 98765 43210' },
-          { id: '2', dept: 'CSE', name: 'HackSprint', emoji: '🚀', shortDesc: '24-hour hackathon.', fullDesc: 'Build innovative solutions in 24 hours.', rules: ['Teams of 3-5', 'Working prototype required'], date: 'April 15–16, 2026', venue: 'Innovation Hub', prize: '₹25,000', coordinator: 'Prof. Rahul Mehta', contact: '+91 98765 11111' },
-          { id: '3', dept: 'IT', name: 'Web Wizards', emoji: '🌐', shortDesc: 'Build a website in 3 hours.', fullDesc: 'Design a complete responsive website from scratch.', rules: ['Teams of 1-2', '3-hour limit'], date: 'April 15, 2026', venue: 'IT Lab, Room 201', prize: '₹8,000', coordinator: 'Prof. Sneha Rao', contact: '+91 87654 32100' },
-          { id: '4', dept: 'ECE', name: 'IoT Storm', emoji: '📡', shortDesc: 'Build an IoT prototype.', fullDesc: 'Arduino/Pi smart city prototype.', rules: ['Teams of 2-4', 'Kit provided'], date: 'April 15–16, 2026', venue: 'ECE Innovation Lab', prize: '₹15,000', coordinator: 'Prof. Sujatha Rao', contact: '+91 97000 22222' },
-          { id: '5', dept: 'MECH', name: 'Robo Race', emoji: '🤖', shortDesc: 'Program and race a robot.', fullDesc: 'Build and race robot through obstacle course.', rules: ['Teams of 2-4', 'Arduino kit provided'], date: 'April 16, 2026', venue: 'MECH Arena', prize: '₹12,000', coordinator: 'Dr. Prasad Rao', contact: '+91 95000 33333' },
-        ];
-      }
-
-      // ─── TAB NAVIGATION ───
-      function showTab(name, el) {
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        document.getElementById('tab-' + name).classList.add('active');
-        el.classList.add('active');
-        if (name === 'events') renderEventsTable();
-        if (name === 'registrations') renderRegsTable();
-        if (name === 'analytics') renderAnalytics();
-      }
-
-      // ─── TOAST ───
-      function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 3000);
-      }
-
-      // ─── RENDER EVENTS TABLE ───
-      function renderEventsTable() {
-        const tbody = document.getElementById('eventsTbody');
-        tbody.innerHTML = adminEvents.length === 0
-          ? '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;font-family:\'Share Tech Mono\',monospace;font-size:0.75rem">No events found</td></tr>'
-          : adminEvents.map((ev, i) => `
-      <tr>
-        <td style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:0.75rem">${i + 1}</td>
-        <td style="font-family:'Orbitron',sans-serif;font-size:0.85rem;font-weight:700">
-          ${(ev.imageUrl || ev.image) ? `<img src="${fixImageUrl(ev.imageUrl || ev.image)}" alt="${ev.name}" referrerpolicy="no-referrer" style="width:24px;height:24px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px;">` : '🖼️ '}
-          ${ev.name}
-        </td>
-        <td><span class="dept-tag">${ev.dept}</span></td>
-        <td style="color:var(--text-muted);font-size:0.85rem">${ev.date || '—'}</td>
-        <td style="color:var(--text-muted);font-size:0.85rem">${ev.venue || '—'}</td>
-        <td style="color:var(--neon-gold);font-family:'Orbitron',sans-serif;font-size:0.8rem">${ev.prize || 'TBA'}</td>
-        <td>
-          <div class="action-btns">
-            <button class="btn-edit" onclick="editEvent('${ev.id}')">EDIT</button>
-            <button class="btn-del" onclick="deleteEvent('${ev.id}')">DEL</button>
+      <!-- TAB 5: BRANCH MAPPING -->
+      <div class="tab-panel" id="tab-branches">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title">Configurable Roll Number to Branch Auto-Detector</div>
+            <button class="btn-action-primary" onclick="saveBranchMappingConfig()">Save Mapping Updates</button>
           </div>
-        </td>
-      </tr>`).join('');
-        document.getElementById('totalEvents').textContent = adminEvents.length;
-      }
+          <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:20px;">
+            The platform automatically resolves a student's department branch when they type their college roll number based on these codes:
+          </p>
 
-      // ─── EDIT EVENT ───
-      function editEvent(id) {
-        const ev = adminEvents.find(e => String(e.id) === String(id));
-        if (!ev) return;
-        document.getElementById('evEditId').value = id;
-        document.getElementById('evName').value = ev.name || '';
-        document.getElementById('evDept').value = ev.dept || '';
-        document.getElementById('evDate').value = ev.date || '';
-        document.getElementById('evVenue').value = ev.venue || '';
-        document.getElementById('evPrize').value = ev.prize || '';
-        document.getElementById('evCoord').value = ev.coordinator || '';
-        document.getElementById('evContact').value = ev.contact || '';
-        document.getElementById('evType').value = ev.eventType || '';
-        document.getElementById('evImage').value = ev.imageUrl || ev.image || ''; // populate URL field
-        document.getElementById('evShortDesc').value = ev.shortDesc || '';
-        document.getElementById('evFullDesc').value = ev.fullDesc || '';
-        document.getElementById('evRules').value = (ev.rules || []).join('\n');
-        document.getElementById('addEventCard').scrollIntoView({ behavior: 'smooth' });
-        showToast('Editing: ' + ev.name);
-      }
+          <div id="branchMappingContainer" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr));gap:14px;margin-bottom:24px;"></div>
 
-      // ─── DELETE EVENT ───
-      async function deleteEvent(id) {
-        if (!confirm('Delete this event? This cannot be undone.')) return;
-        if (JWT_TOKEN !== 'offline') {
-          try {
-            const res = await fetch(`${API_BASE}/events/${id}`, { method: 'DELETE', headers: authHeaders() });
-            if (!res.ok) { showToast('❌ Delete failed'); return; }
-          } catch { showToast('❌ Network error'); return; }
-        }
-        adminEvents = adminEvents.filter(e => String(e.id) !== String(id));
-        if (JWT_TOKEN === 'offline') localStorage.setItem('v2k26_admin_events', JSON.stringify(adminEvents));
-        renderEventsTable();
-        refreshOverview();
-        showToast('✅ Event deleted');
-      }
-
-      // ─── SAVE EVENT (Add or Update) ───
-      async function saveEvent() {
-        const name = document.getElementById('evName').value.trim();
-        const dept = document.getElementById('evDept').value;
-        const date = document.getElementById('evDate').value.trim();
-        const venue = document.getElementById('evVenue').value.trim();
-        if (!name || !dept || !date || !venue) { alert('Please fill all required fields.'); return; }
-
-        const imageUrl = document.getElementById('evImage').value.trim();
-
-        const editId = document.getElementById('evEditId').value;
-        const btn = document.querySelector('.btn-save');
-        btn.textContent = 'SAVING...';
-
-        const payload = {
-          eventName: name,
-          department: dept,
-          date,
-          venue,
-          prize: document.getElementById('evPrize').value.trim(),
-          coordinator: document.getElementById('evCoord').value.trim(),
-          contact: document.getElementById('evContact').value.trim(),
-          eventType: document.getElementById('evType').value,
-          shortDescription: document.getElementById('evShortDesc').value.trim(),
-          fullDescription: document.getElementById('evFullDesc').value.trim(),
-          rules: document.getElementById('evRules').value,
-          ...(imageUrl ? { image: imageUrl } : {}),
-        };
-
-        if (JWT_TOKEN !== 'offline') {
-          try {
-            const url = editId ? `${API_BASE}/events/${editId}` : `${API_BASE}/events`;
-            const method = editId ? 'PUT' : 'POST';
-            const res = await fetch(url, {
-              method,
-              headers: { 'Authorization': `Bearer ${JWT_TOKEN}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            const json = await res.json();
-            if (!res.ok) { showToast('❌ Save failed: ' + json.message); btn.textContent = 'SAVE EVENT'; return; }
-            // Update local array with returned data
-            const saved = { ...json.data, id: json.data._id, dept: json.data.department, name: json.data.eventName, shortDesc: json.data.shortDescription, fullDesc: json.data.fullDescription };
-            if (editId) {
-              const idx = adminEvents.findIndex(e => String(e.id) === String(editId));
-              if (idx !== -1) adminEvents[idx] = saved;
-            } else {
-              adminEvents.unshift(saved);
-            }
-          } catch { showToast('❌ Network error — changes saved locally only'); }
-        } else {
-          // Offline — save to localStorage
-          const localData = { ...payload, id: editId || String(Date.now()), dept: payload.department, name: payload.eventName, shortDesc: payload.shortDescription, fullDesc: payload.fullDescription, imageUrl: imageUrl || '', emoji: '⚡' };
-
-          const finalizeSave = () => {
-            if (editId) {
-              const idx = adminEvents.findIndex(e => String(e.id) === String(editId));
-              if (idx !== -1) adminEvents[idx] = localData;
-            } else {
-              adminEvents.unshift(localData);
-            }
-            localStorage.setItem('v2k26_admin_events', JSON.stringify(adminEvents));
-            btn.textContent = 'SAVE EVENT';
-            renderEventsTable();
-            refreshOverview();
-            resetForm();
-            showToast(editId ? '✅ Event updated!' : '✅ Event added!');
-          };
-
-          if (imageFile) {
-            const reader = new FileReader();
-            reader.onload = e => { localData.image = e.target.result; finalizeSave(); };
-            reader.readAsDataURL(imageFile);
-          } else {
-            finalizeSave();
-          }
-          return; // finalizeSave handles the rest
-        }
-
-        btn.textContent = 'SAVE EVENT';
-        renderEventsTable();
-        refreshOverview();
-        resetForm();
-        showToast(editId ? '✅ Event updated!' : '✅ Event added!');
-      }
-
-      function resetForm() {
-        document.getElementById('evEditId').value = '';
-        ['evName', 'evDate', 'evVenue', 'evPrize', 'evCoord', 'evContact', 'evImage', 'evShortDesc', 'evFullDesc', 'evRules'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('evDept').value = '';
-        document.getElementById('evType').value = '';
-      }
-
-      // ─── RENDER REGISTRATIONS ───
-      function renderRegsTable() {
-        const tbody = document.getElementById('regsTbody');
-        if (!registrations.length) {
-          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:20px;font-family:\'Share Tech Mono\',monospace;font-size:0.75rem;">No registrations yet</td></tr>';
-          return;
-        }
-        tbody.innerHTML = registrations.map((r, i) => `
-    <tr>
-      <td style="color:var(--text-muted)">${i + 1}</td>
-      <td style="font-weight:600">${r.name}</td>
-      <td style="color:var(--text-muted)">${r.email}</td>
-      <td style="color:var(--text-muted)">${r.phone}</td>
-      <td>${r.college}</td>
-      <td><span class="dept-tag">${r.department || r.dept || '—'}</span></td>
-      <td style="color:var(--text-muted)">${r.year}</td>
-      <td style="color:var(--neon-cyan);font-family:'Orbitron',sans-serif;font-size:0.75rem">${r.eventName || '—'}</td>
-      <td style="color:var(--text-muted);font-size:0.8rem">${r.time || r.createdAt || '—'}</td>
-    </tr>`).join('');
-      }
-
-      // ─── OVERVIEW REFRESH ───
-      function refreshOverview() {
-        document.getElementById('totalEvents').textContent = adminEvents.length;
-        document.getElementById('totalRegs').textContent = registrations.length;
-
-        const depts = ['CSE', 'IT', 'CSD', 'CSM', 'CSC', 'ECE', 'EEE', 'MECH', 'CIVIL', 'MBA', 'PACE'];
-        const regCounts = {};
-        depts.forEach(d => regCounts[d] = registrations.filter(r => (r.department || r.dept) === d).length);
-        const max = Math.max(...Object.values(regCounts), 1);
-
-        document.getElementById('deptChart').innerHTML = depts.map(d => `
-    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:40px">
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--neon-cyan)">${regCounts[d]}</div>
-      <div style="width:100%;background:rgba(0,245,255,0.08)"><div style="height:${Math.max(4, regCounts[d] / max * 100)}px;background:var(--neon-cyan);opacity:0.7;transition:height 0.5s"></div></div>
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:var(--text-muted)">${d}</div>
-    </div>`).join('');
-
-        // Recent registrations
-        const recent = [...registrations].slice(0, 5);
-        document.getElementById('recentRegsTbody').innerHTML = recent.length
-          ? recent.map(r => `<tr>
-        <td style="font-weight:600">${r.name}</td>
-        <td style="color:var(--text-muted)">${r.email}</td>
-        <td style="color:var(--neon-cyan);font-family:'Orbitron',sans-serif;font-size:0.75rem">${r.eventName || '—'}</td>
-        <td>${r.college}</td>
-        <td style="color:var(--text-muted);font-size:0.8rem">${r.time || '—'}</td>
-      </tr>`).join('')
-          : '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;font-family:\'Share Tech Mono\',monospace;font-size:0.75rem;">No registrations yet</td></tr>';
-      }
-
-      // ─── ANALYTICS ───
-      function renderAnalytics() {
-        const depts = ['CSE', 'IT', 'CSD', 'CSM', 'CSC', 'ECE', 'EEE', 'MECH', 'CIVIL', 'MBA', 'PACE'];
-        const evCounts = {};
-        depts.forEach(d => evCounts[d] = adminEvents.filter(e => e.dept === d).length);
-        const max = Math.max(...Object.values(evCounts), 1);
-        const colors = ['--neon-cyan', '--neon-magenta', '--neon-gold', '--neon-green', '--neon-cyan', '--neon-magenta', '--neon-gold', '--neon-green', '--neon-cyan', '--neon-magenta', '--neon-gold'];
-
-        document.getElementById('analyticsChart').innerHTML = depts.map((d, i) => `
-    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:60px">
-      <div style="font-family:'Orbitron',sans-serif;font-size:0.7rem;color:var(${colors[i]})">${evCounts[d]}</div>
-      <div style="width:100%;background:rgba(0,245,255,0.1);border:1px solid rgba(0,245,255,0.2)">
-        <div style="height:${Math.max(8, evCounts[d] / max * 120)}px;background:var(${colors[i]});opacity:0.7;transition:height 0.5s"></div>
+          <button type="button" class="btn-action-export" onclick="addNewBranchMappingRow()">
+            <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Add New Mapping Rule</span>
+          </button>
+        </div>
       </div>
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--text-muted)">${d}</div>
-    </div>`).join('');
+    </main>
+  </div>
 
-        const colleges = new Set(registrations.map(r => r.college).filter(Boolean));
-        document.getElementById('uniqueColleges').textContent = colleges.size;
+  <!-- TEAM DETAILS MODAL -->
+  <div class="modal-overlay" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--text-primary)" id="teamModalTitle">Team Roster</div>
+        <button class="btn-tbl" onclick="closeTeamModal()" aria-label="Close modal">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-content-area" id="teamModalBody"></div>
+    </div>
+  </div>
 
-        document.getElementById('quickStats').innerHTML = `
-    <div style="background:rgba(0,245,255,0.05);border:1px solid var(--border-glow);padding:16px">
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:2px">TOTAL EVENTS</div>
-      <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:var(--neon-cyan)">${adminEvents.length}</div>
-    </div>
-    <div style="background:rgba(255,0,170,0.05);border:1px solid var(--border-glow);padding:16px">
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:2px">TOTAL REGISTRATIONS</div>
-      <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:var(--neon-magenta)">${registrations.length}</div>
-    </div>
-    <div style="background:rgba(255,215,0,0.05);border:1px solid var(--border-glow);padding:16px">
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:2px">DEPARTMENTS ACTIVE</div>
-      <div id="activeDeptsCount" style="font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:var(--neon-gold)">11</div>
-    </div>
-    <div style="background:rgba(0,255,136,0.05);border:1px solid var(--border-glow);padding:16px">
-      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:2px">UNIQUE COLLEGES</div>
-      <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:var(--neon-green)">${colleges.size}</div>
-    </div>`;
+  <div id="toast"></div>
 
-        // Fetch live analytics from backend if online
-        if (JWT_TOKEN !== 'offline') {
-          fetch(`${API_BASE}/admin/analytics`, { headers: authHeaders() })
-            .then(r => r.json())
-            .then(json => {
-              if (json.data) {
-                document.getElementById('uniqueColleges').textContent = json.data.uniqueColleges || colleges.size;
-              }
-            }).catch(() => { });
-        }
+  <script>
+    const API_BASE = window.CEH_CONFIG.API_BASE;
+    const apiFetch = window.CEH_CONFIG.fetch;
+
+    let adminToken = sessionStorage.getItem('ceh_admin_token') || sessionStorage.getItem('v2k26_token');
+    let allEvents = [];
+    let allRegistrations = [];
+    let branchMapping = {};
+
+    function getUiIcon(name, size, extra = '') {
+      return window.CEH_UI ? window.CEH_UI.icon(name, size, extra) : '';
+    }
+
+    function esc(val) {
+      return window.CEH_UI
+        ? window.CEH_UI.escapeHtml(val)
+        : String(val ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function safeExternalUrl(val) {
+      return window.CEH_UI ? window.CEH_UI.safeUrl(val, false) : '';
+    }
+
+    function handleAuthStatus(res) {
+      if (res && (res.status === 401 || res.status === 403)) {
+        doAdminLogout();
+        showToast('Session expired — please sign in again');
+        return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${adminToken}`
+      };
+    }
+
+    function setLoggedInState(loggedIn) {
+      document.getElementById('loginScreen').classList.toggle('hidden', loggedIn);
+      document.getElementById('dashboard').classList.toggle('hidden', !loggedIn);
+      document.getElementById('navLogoutBtn').style.display = loggedIn ? 'inline-flex' : 'none';
+    }
+
+    async function doAdminLogin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      const btn = document.getElementById('btnLogin');
+      const err = document.getElementById('loginErr');
+
+      if (!u || !p) {
+        err.style.display = 'block';
+        err.textContent = 'Please enter username and password';
+        return;
       }
 
-      // Theme Toggle & Sync Logic
-      const themeBtn = document.getElementById('themeToggle');
-
-      function updateThemeIcon() {
-        if (themeBtn) {
-          const isLight = document.documentElement.classList.contains('light-mode');
-          themeBtn.innerHTML = (isLight ? '🌙' : '☀️') + '<noscript>☀️</noscript>';
-        }
-      }
-
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          const isLight = document.documentElement.classList.toggle('light-mode');
-          localStorage.setItem('v2k26_theme', isLight ? 'light' : 'dark');
-          updateThemeIcon();
+      btn.textContent = 'Authenticating...';
+      try {
+        const res = await apiFetch(`${API_BASE}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
         });
+        const json = await res.json();
+        if (res.ok && json.token) {
+          adminToken = json.token;
+          sessionStorage.setItem('ceh_admin_token', adminToken);
+          setLoggedInState(true);
+          initAdminWorkspace();
+        } else {
+          err.style.display = 'block';
+          err.textContent = json.message || 'Invalid credentials';
+        }
+      } catch (e) {
+        err.style.display = 'block';
+        err.textContent = 'Network error connecting to backend';
+      } finally {
+        btn.innerHTML = `<span>LOGIN TO DASHBOARD</span><span class="arrow">${getUiIcon('arrowRight', 'icon-xs')}</span>`;
+      }
+    }
+
+    function doAdminLogout() {
+      adminToken = null;
+      sessionStorage.removeItem('ceh_admin_token');
+      sessionStorage.removeItem('v2k26_token');
+      setLoggedInState(false);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item, .mobile-tab-btn').forEach(i => {
+        i.classList.toggle('active', i.dataset.tab === tabName);
+      });
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      if (tabName === 'overview') loadAnalyticsOverview();
+      if (tabName === 'events') renderEventsTable();
+      if (tabName === 'registrations') loadRegistrationsTable();
+      if (tabName === 'withdrawals') loadRegistrationsTable().then(renderWithdrawalsTable);
+      if (tabName === 'branches') renderBranchMappingUI();
+    }
+
+    function toggleTeamSizeInputs() {
+      const val = document.getElementById('evParticipationType').value;
+      document.getElementById('teamSizeWrap').style.display = val === 'Team' ? 'block' : 'none';
+    }
+
+    async function initAdminWorkspace() {
+      await Promise.all([
+        loadAnalyticsOverview(),
+        loadEventsData(),
+        loadRegistrationsTable(),
+        loadBranchMapping()
+      ]);
+    }
+
+    async function loadAnalyticsOverview() {
+      try {
+        const res = await apiFetch(`${API_BASE}/admin/analytics`, { headers: authHeaders() });
+        if (!handleAuthStatus(res)) return;
+        const json = await res.json();
+        if (!json.success || !json.data) return;
+
+        const d = json.data;
+        document.getElementById('statTotalEvents').textContent = d.totalEvents || 0;
+        document.getElementById('statActiveEvents').textContent = d.activeEvents || 0;
+        document.getElementById('statTotalRegistrations').textContent = d.totalRegistrations || 0;
+        document.getElementById('statTotalStudentsHeadcount').textContent = d.totalStudentsHeadcount || 0;
+        document.getElementById('statTotalTeams').textContent = d.totalTeams || 0;
+        const pendingCount = Number(d.pendingWithdrawalsCount) || 0;
+        document.getElementById('statPendingWithdrawals').textContent = pendingCount;
+        const badge = document.getElementById('withdrawBadge');
+        if (badge) {
+          badge.textContent = pendingCount;
+          badge.classList.toggle('show', pendingCount > 0);
+        }
+
+        const bList = document.getElementById('branchBreakdownList');
+        bList.innerHTML = '';
+        const branches = Object.entries(d.branchDistribution || {});
+        if (!branches.length) {
+          bList.innerHTML = '<div style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.84rem;">No branch data recorded yet</div>';
+        } else {
+          branches.forEach(([branch, count]) => {
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-subtle);font-size:0.95rem;';
+            row.innerHTML = `<span style="font-weight:700;color:var(--accent)">${esc(branch)}</span><span style="font-family:var(--font-mono);font-size:0.84rem;color:var(--text-muted)">${Number(count) || 0} students</span>`;
+            bList.appendChild(row);
+          });
+        }
+
+        const yList = document.getElementById('yearBreakdownList');
+        yList.innerHTML = '';
+        const years = Object.entries(d.yearDistribution || {});
+        if (!years.length) {
+          yList.innerHTML = '<div style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.84rem;">No year data recorded yet</div>';
+        } else {
+          years.forEach(([year, count]) => {
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-subtle);font-size:0.95rem;';
+            row.innerHTML = `<span style="font-weight:700;color:var(--warm)">${esc(year)}</span><span style="font-family:var(--font-mono);font-size:0.84rem;color:var(--text-muted)">${Number(count) || 0} students</span>`;
+            yList.appendChild(row);
+          });
+        }
+      } catch (err) {
+        console.error('Analytics load error:', err);
+      }
+    }
+
+    async function loadEventsData() {
+      try {
+        const res = await apiFetch(`${API_BASE}/events?limit=100`, { headers: authHeaders() });
+        if (!handleAuthStatus(res)) return;
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          allEvents = json.data;
+          renderEventsTable();
+          populateEventDropdown();
+        }
+      } catch {}
+    }
+
+    function populateEventDropdown() {
+      const select = document.getElementById('regEventFilter');
+      select.innerHTML = '<option value="">All Events</option>';
+      allEvents.forEach(ev => {
+        const opt = document.createElement('option');
+        opt.value = ev._id;
+        opt.textContent = ev.title || ev.eventName;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderEventsTable() {
+      const q = document.getElementById('eventTableSearch').value.toLowerCase().trim();
+      const tbody = document.getElementById('eventsTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = allEvents.filter(ev => {
+        const title = (ev.title || ev.eventName || '').toLowerCase();
+        return !q || title.includes(q);
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);font-family:var(--font-mono);">No events matching search</td></tr>';
+        return;
       }
 
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'v2k26_theme') {
-          const isLight = e.newValue === 'light';
-          document.documentElement.classList.toggle('light-mode', isLight);
-          updateThemeIcon();
+      filtered.forEach((ev, idx) => {
+        const tr = document.createElement('tr');
+        const title = esc(ev.title || ev.eventName);
+        const safeId = esc(ev._id || '');
+        const statusClass = ev.status === 'Published' ? 'pub' : (ev.status === 'Draft' ? 'draft' : 'closed');
+
+        tr.innerHTML = `
+          <td style="color:var(--text-muted);font-family:var(--font-mono);">${idx + 1}</td>
+          <td><strong>${title}</strong></td>
+          <td>${esc(ev.category || 'General')}</td>
+          <td>${esc(ev.participationType || 'Individual')}</td>
+          <td>${esc(ev.mode || 'Offline')}</td>
+          <td style="font-size:0.85rem;color:var(--text-muted);">${esc(ev.registrationDeadline || '—')}</td>
+          <td><span class="table-badge ${statusClass}">${esc(ev.status || 'Published')}</span></td>
+          <td>
+            <button class="btn-tbl" onclick="editEventItem('${safeId}')">Edit</button>
+            <button class="btn-tbl del" onclick="deleteEventItem('${safeId}')">Del</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function editEventItem(id) {
+      const ev = allEvents.find(e => String(e._id) === String(id));
+      if (!ev) return;
+
+      document.getElementById('formEventId').value = ev._id;
+      document.getElementById('formHeaderTitle').textContent = `Editing: ${ev.title || ev.eventName}`;
+      document.getElementById('evTitle').value = ev.title || ev.eventName || '';
+      document.getElementById('evCategory').value = ev.category || 'Technical Events';
+      document.getElementById('evOrganizer').value = ev.organizer || '';
+      document.getElementById('evMode').value = ev.mode || 'Offline';
+      document.getElementById('evDate').value = ev.eventDate || '';
+      document.getElementById('evDeadline').value = ev.registrationDeadline || '';
+      document.getElementById('evParticipationType').value = ev.participationType || 'Individual';
+      document.getElementById('evMinTeam').value = ev.minTeamSize || 2;
+      document.getElementById('evMaxTeam').value = ev.maxTeamSize || 4;
+      document.getElementById('evOriginalUrl').value = ev.originalRegistrationUrl || '';
+      document.getElementById('evOfficialWebsite').value = ev.officialWebsite || '';
+      document.getElementById('evVenue').value = ev.venue || '';
+      document.getElementById('evStatus').value = ev.status || 'Published';
+      document.getElementById('evPrize').value = ev.prize || '';
+      document.getElementById('evPoster').value = ev.poster || ev.image || '';
+      document.getElementById('evShortDesc').value = ev.shortDescription || '';
+      document.getElementById('evFullDesc').value = ev.fullDescription || '';
+      document.getElementById('evRules').value = (ev.rules || []).join('\n');
+
+      toggleTeamSizeInputs();
+      document.getElementById('eventFormPanel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetEventForm() {
+      document.getElementById('formEventId').value = '';
+      document.getElementById('formHeaderTitle').textContent = 'Create / Edit Event';
+      ['evTitle', 'evOrganizer', 'evDate', 'evDeadline', 'evOriginalUrl', 'evOfficialWebsite', 'evVenue', 'evPrize', 'evPoster', 'evShortDesc', 'evFullDesc', 'evRules'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('evParticipationType').value = 'Individual';
+      document.getElementById('evStatus').value = 'Published';
+      toggleTeamSizeInputs();
+    }
+
+    async function saveEventData() {
+      const id = document.getElementById('formEventId').value;
+      const title = document.getElementById('evTitle').value.trim();
+      const category = document.getElementById('evCategory').value;
+      const organizer = document.getElementById('evOrganizer').value.trim();
+      const mode = document.getElementById('evMode').value;
+      const eventDate = document.getElementById('evDate').value.trim();
+      const registrationDeadline = document.getElementById('evDeadline').value.trim();
+      const participationType = document.getElementById('evParticipationType').value;
+      const minTeamSize = parseInt(document.getElementById('evMinTeam').value, 10) || 1;
+      const maxTeamSize = parseInt(document.getElementById('evMaxTeam').value, 10) || 1;
+      const originalRegistrationUrl = document.getElementById('evOriginalUrl').value.trim();
+      const officialWebsite = document.getElementById('evOfficialWebsite').value.trim();
+      const venue = document.getElementById('evVenue').value.trim();
+      const status = document.getElementById('evStatus').value;
+      const prize = document.getElementById('evPrize').value.trim();
+      const poster = document.getElementById('evPoster').value.trim();
+      const shortDescription = document.getElementById('evShortDesc').value.trim();
+      const fullDescription = document.getElementById('evFullDesc').value.trim();
+      const rules = document.getElementById('evRules').value.split('\n').map(r => r.trim()).filter(Boolean);
+
+      if (!title || !eventDate || !registrationDeadline || !venue) {
+        showToast('Please fill all mandatory fields (Title, Date, Deadline, Venue)');
+        return;
+      }
+
+      const payload = {
+        title, category, organizer, mode, eventDate, registrationDeadline,
+        participationType, minTeamSize, maxTeamSize, originalRegistrationUrl,
+        officialWebsite, venue, status, prize, poster, shortDescription, fullDescription, rules
+      };
+
+      const url = id ? `${API_BASE}/events/${id}` : `${API_BASE}/events`;
+      const method = id ? 'PUT' : 'POST';
+
+      try {
+        const res = await apiFetch(url, {
+          method,
+          headers: authHeaders(),
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showToast(id ? 'Event updated successfully' : 'Event created successfully');
+          resetEventForm();
+          loadEventsData();
+        } else {
+          showToast(json.message || 'Error saving event');
         }
+      } catch (err) {
+        showToast('Network error saving event');
+      }
+    }
+
+    async function deleteEventItem(id) {
+      if (!confirm('Are you sure you want to delete this event and its registrations?')) return;
+      try {
+        const res = await apiFetch(`${API_BASE}/events/${id}`, {
+          method: 'DELETE',
+          headers: authHeaders()
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showToast('Event deleted');
+          loadEventsData();
+        } else {
+          showToast(json.message || 'Error deleting event');
+        }
+      } catch {
+        showToast('Network error');
+      }
+    }
+
+    async function loadRegistrationsTable() {
+      const eventId = document.getElementById('regEventFilter').value;
+      const branch = document.getElementById('regBranchFilter').value;
+      const year = document.getElementById('regYearFilter').value;
+      const search = document.getElementById('regSearchInput').value.trim();
+
+      const params = new URLSearchParams();
+      if (eventId) params.set('eventId', eventId);
+      if (branch) params.set('branch', branch);
+      if (year) params.set('year', year);
+      if (search) params.set('search', search);
+
+      try {
+        const res = await apiFetch(`${API_BASE}/registrations?${params.toString()}`, { headers: authHeaders() });
+        if (!handleAuthStatus(res)) return;
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          allRegistrations = json.data;
+          renderRegistrationsTable();
+          renderWithdrawalsTable();
+        }
+      } catch {}
+    }
+
+    function renderRegistrationsTable() {
+      const tbody = document.getElementById('regsTableBody');
+      tbody.innerHTML = '';
+
+      if (!allRegistrations.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--text-muted);font-family:var(--font-mono);">No registrations found matching filters</td></tr>';
+        return;
+      }
+
+      allRegistrations.forEach(r => {
+        const tr = document.createElement('tr');
+        const eventTitle = esc(r.eventTitle || (r.eventId && r.eventId.title) || r.eventName || 'Event');
+        const isTeam = r.participationType === 'Team';
+        const leader = (r.members && r.members.find(m => m.isTeamLeader)) || (r.members && r.members[0]) || {};
+        const extUrl = safeExternalUrl(r.originalRegistrationUrl);
+        const safeId = esc(r._id || '');
+        const wrStatus = (r.withdrawalRequest && r.withdrawalRequest.status) || 'None';
+        let statusHtml = '<span class="table-badge pub">Confirmed</span>';
+        if (r.registrationStatus === 'Cancelled' || wrStatus === 'Completed') {
+          statusHtml = '<span class="table-badge closed">Cancelled</span>';
+        } else if (wrStatus === 'Pending') {
+          statusHtml = '<span class="table-badge warn">Withdraw Req</span>';
+        }
+
+        tr.innerHTML = `
+          <td style="font-family:var(--font-mono);color:var(--accent);font-weight:700;">${esc(r.registrationId)}</td>
+          <td><strong>${eventTitle}</strong></td>
+          <td>${isTeam ? `<span style="color:var(--warm);font-weight:600;">Team (${esc(r.teamName || '—')})</span>` : 'Individual'}</td>
+          <td>${esc(leader.fullName || r.name || '—')}</td>
+          <td style="font-family:var(--font-mono);color:var(--text-primary);font-weight:600;">${esc(leader.rollNumber || '—')}</td>
+          <td>${esc(leader.branch || r.department || '—')}</td>
+          <td style="font-family:var(--font-mono);">${Number(r.totalMembers) || (r.members ? r.members.length : 1)}</td>
+          <td style="font-size:0.78rem;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            ${extUrl ? `<a href="${esc(extUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">${esc(extUrl)}</a>` : '—'}
+          </td>
+          <td>${statusHtml}</td>
+          <td style="font-size:0.8rem;color:var(--text-muted);">${r.createdAt ? esc(new Date(r.createdAt).toLocaleDateString()) : '—'}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn-tbl" onclick="viewTeamRoster('${safeId}')">View</button>
+            <button class="btn-tbl del" onclick="deleteRegistrationRecord('${safeId}')">Del</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderWithdrawalsTable() {
+      const tbody = document.getElementById('withdrawalsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const mode = document.getElementById('withdrawFilter')?.value || 'Pending';
+      const filtered = allRegistrations.filter(r => {
+        const st = (r.withdrawalRequest && r.withdrawalRequest.status) || 'None';
+        if (mode === 'Pending') return st === 'Pending';
+        if (mode === 'Completed') return st === 'Completed' || r.registrationStatus === 'Cancelled';
+        return st === 'Pending' || st === 'Completed' || r.registrationStatus === 'Cancelled';
       });
 
-      window.addEventListener('focus', () => {
-        const storedTheme = localStorage.getItem('v2k26_theme');
-        const isLight = storedTheme === 'light';
-        if (document.documentElement.classList.contains('light-mode') !== isLight) {
-          document.documentElement.classList.toggle('light-mode', isLight);
-          updateThemeIcon();
+      const pendingCount = allRegistrations.filter(r => r.withdrawalRequest && r.withdrawalRequest.status === 'Pending').length;
+      const badge = document.getElementById('withdrawBadge');
+      if (badge) {
+        badge.textContent = pendingCount;
+        badge.classList.toggle('show', pendingCount > 0);
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);font-family:var(--font-mono);">No withdrawal requests matching filter</td></tr>';
+        return;
+      }
+
+      filtered.forEach(r => {
+        const tr = document.createElement('tr');
+        const wr = r.withdrawalRequest || {};
+        const leader = (r.members && r.members.find(m => m.isTeamLeader)) || (r.members && r.members[0]) || {};
+        const safeId = esc(r._id || '');
+        const isPending = wr.status === 'Pending' && r.registrationStatus !== 'Cancelled';
+        const statusBadge = isPending
+          ? '<span class="table-badge warn">Pending Review</span>'
+          : '<span class="table-badge closed">Completed</span>';
+
+        tr.innerHTML = `
+          <td style="font-family:var(--font-mono);color:var(--accent);font-weight:700;">${esc(r.registrationId)}</td>
+          <td><strong>${esc(r.eventTitle || r.eventName || 'Event')}</strong></td>
+          <td>
+            <div style="font-weight:600;color:var(--text-primary);">${esc(leader.fullName || r.name || '—')}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${esc(wr.requestedByEmail || leader.email || r.email || '')}</div>
+          </td>
+          <td style="max-width:300px;white-space:normal;line-height:1.45;font-size:0.86rem;color:var(--text-primary);">${esc(wr.reason || '—')}</td>
+          <td style="font-size:0.8rem;color:var(--text-muted);">${wr.requestedAt ? esc(new Date(wr.requestedAt).toLocaleString()) : '—'}</td>
+          <td>${statusBadge}</td>
+          <td style="white-space:nowrap;">
+            ${isPending ? `
+              <button class="btn-tbl" onclick="completeWithdrawal('${safeId}', false)">Complete Withdraw</button>
+              <button class="btn-tbl del" onclick="completeWithdrawal('${safeId}', true)">Withdraw &amp; Delete</button>
+            ` : `
+              <button class="btn-tbl" onclick="viewTeamRoster('${safeId}')">Details</button>
+              <button class="btn-tbl del" onclick="deleteRegistrationRecord('${safeId}')">Delete</button>
+            `}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function completeWithdrawal(regId, deleteRecord = false) {
+      const promptMsg = deleteRecord
+        ? 'Add an optional note for the student before completing withdrawal and permanently deleting this record (or leave blank):'
+        : 'Add an optional admin note for the student before marking withdrawal as completed (or leave blank):';
+      const note = window.prompt(promptMsg, '');
+      if (note === null) return;
+
+      try {
+        const res = await apiFetch(`${API_BASE}/registrations/${regId}/complete-withdrawal`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ adminNote: note, deleteRecord })
+        });
+        if (!handleAuthStatus(res)) return;
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showToast(json.message || 'Withdrawal completed');
+          closeTeamModal();
+          await Promise.all([loadRegistrationsTable(), loadAnalyticsOverview()]);
+        } else {
+          showToast(json.message || 'Error completing withdrawal');
         }
+      } catch {
+        showToast('Network error completing withdrawal');
+      }
+    }
+
+    async function deleteRegistrationRecord(regId) {
+      if (!confirm('Permanently delete this registration record? This cannot be undone.')) return;
+      try {
+        const res = await apiFetch(`${API_BASE}/registrations/${regId}`, {
+          method: 'DELETE',
+          headers: authHeaders()
+        });
+        if (!handleAuthStatus(res)) return;
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showToast(json.message || 'Registration deleted');
+          await Promise.all([loadRegistrationsTable(), loadAnalyticsOverview()]);
+        } else {
+          showToast(json.message || 'Error deleting registration');
+        }
+      } catch {
+        showToast('Network error deleting registration');
+      }
+    }
+
+    function viewTeamRoster(regId) {
+      const reg = allRegistrations.find(r => String(r._id) === String(regId));
+      if (!reg) return;
+
+      document.getElementById('teamModalTitle').textContent = `Registration Details: ${reg.registrationId}`;
+      const body = document.getElementById('teamModalBody');
+
+      const crownIcon = getUiIcon('crown', 'icon-xs');
+      const members = reg.members || [];
+      const rows = members.map((m, i) => `
+        <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <strong style="color:var(--text-primary);font-size:1rem;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${i + 1}. ${esc(m.fullName)} ${m.isTeamLeader ? `<span style="color:var(--warm-text);background:var(--warm-soft);border:1px solid var(--warm-border);padding:2px 8px;border-radius:999px;font-size:0.7rem;font-family:var(--font-mono);display:inline-flex;align-items:center;gap:4px;">${crownIcon} LEADER</span>` : ''}</strong>
+            <span style="font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:0.86rem;">${esc(m.rollNumber)}</span>
+          </div>
+          <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.55;">
+            Email: ${esc(m.email)} · Phone: ${esc(m.contactNumber)}<br>
+            Branch: <strong style="color:var(--text-primary)">${esc(m.branch)}</strong> · Year: ${esc(m.year)} · Section: ${esc(m.section)}
+          </div>
+        </div>
+      `).join('');
+
+      const wr = reg.withdrawalRequest || {};
+      const safeId = esc(reg._id || '');
+      const wrHtml = (wr.status && wr.status !== 'None') ? `
+        <div style="background:var(--warm-soft);border:1px solid var(--warm-border);border-radius:10px;padding:14px 16px;margin-bottom:16px;">
+          <div style="font-size:0.7rem;font-family:var(--font-mono);font-weight:700;color:var(--warm-text);text-transform:uppercase;margin-bottom:6px;">
+            Withdrawal Request (${esc(wr.status)})
+          </div>
+          <div style="font-size:0.9rem;color:var(--text-primary);line-height:1.5;">${esc(wr.reason || '—')}</div>
+          ${wr.status === 'Pending' ? `
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-tbl" onclick="completeWithdrawal('${safeId}', false)">Complete Withdraw</button>
+              <button type="button" class="btn-tbl del" onclick="completeWithdrawal('${safeId}', true)">Withdraw &amp; Delete</button>
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div style="font-size:0.72rem;color:var(--text-muted);font-family:var(--font-mono);text-transform:uppercase;">Event</div>
+          <div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-top:2px;">${esc(reg.eventTitle || reg.eventName)}</div>
+          ${reg.teamName ? `<div style="font-size:0.9rem;color:var(--accent);font-weight:700;margin-top:4px;">Team: ${esc(reg.teamName)}</div>` : ''}
+        </div>
+        ${wrHtml}
+        <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--text-muted);margin-bottom:10px;">REGISTERED MEMBERS (${members.length})</div>
+        ${rows}
+      `;
+
+      document.getElementById('teamModal').classList.add('open');
+    }
+
+    function closeTeamModal() {
+      document.getElementById('teamModal').classList.remove('open');
+    }
+
+    function exportRegistrationsCsv() {
+      const eventId = document.getElementById('regEventFilter').value;
+      const branch = document.getElementById('regBranchFilter').value;
+      const year = document.getElementById('regYearFilter').value;
+
+      const params = new URLSearchParams();
+      if (eventId) params.set('eventId', eventId);
+      if (branch) params.set('branch', branch);
+      if (year) params.set('year', year);
+
+      const url = `${API_BASE}/registrations/export?${params.toString()}`;
+
+      apiFetch(url, { headers: authHeaders() })
+        .then(res => {
+          if (!res.ok) throw new Error('Export failed');
+          return res.blob();
+        })
+        .then(blob => {
+          const downloadUrl = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = downloadUrl;
+          a.download = `registrations-export-${Date.now()}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 1000);
+          showToast('CSV export downloaded successfully');
+        })
+        .catch(err => {
+          showToast('Error exporting CSV: ' + err.message);
+        });
+    }
+
+    async function loadBranchMapping() {
+      try {
+        const res = await apiFetch(`${API_BASE}/settings/branch-mapping`);
+        const json = await res.json();
+        if (json.success && json.data) {
+          branchMapping = json.data;
+          renderBranchMappingUI();
+        }
+      } catch {}
+    }
+
+    function renderBranchMappingUI() {
+      const container = document.getElementById('branchMappingContainer');
+      container.innerHTML = '';
+      const xIcon = getUiIcon('x', 'icon-xs');
+      const arrowSvg = getUiIcon('arrowRight', 'icon-xs');
+
+      Object.entries(branchMapping).forEach(([code, branch]) => {
+        const row = document.createElement('div');
+        row.className = 'bm-row-card';
+        row.innerHTML = `
+          <input type="text" class="bm-code" value="${esc(code)}">
+          <span style="color:var(--text-muted);display:inline-flex;">${arrowSvg}</span>
+          <input type="text" class="bm-branch" value="${esc(branch)}" style="flex:1;">
+          <button type="button" class="btn-tbl del" onclick="this.parentElement.remove()">${xIcon}</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addNewBranchMappingRow() {
+      const container = document.getElementById('branchMappingContainer');
+      const xIcon = getUiIcon('x', 'icon-xs');
+      const arrowSvg = getUiIcon('arrowRight', 'icon-xs');
+      const row = document.createElement('div');
+      row.className = 'bm-row-card';
+      row.innerHTML = `
+        <input type="text" class="bm-code" placeholder="CODE">
+        <span style="color:var(--text-muted);display:inline-flex;">${arrowSvg}</span>
+        <input type="text" class="bm-branch" placeholder="Branch Name" style="flex:1;">
+        <button type="button" class="btn-tbl del" onclick="this.parentElement.remove()">${xIcon}</button>
+      `;
+      container.appendChild(row);
+    }
+
+    async function saveBranchMappingConfig() {
+      const rows = document.querySelectorAll('#branchMappingContainer > div');
+      const newMapping = {};
+
+      rows.forEach(r => {
+        const code = r.querySelector('.bm-code').value.trim().toUpperCase();
+        const branch = r.querySelector('.bm-branch').value.trim();
+        if (code && branch) newMapping[code] = branch;
       });
 
-      // Initial check
-      updateThemeIcon();
-    </script>
+      try {
+        const res = await apiFetch(`${API_BASE}/settings/branch-mapping`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ mapping: newMapping })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          branchMapping = json.data;
+          showToast('Branch mapping updated successfully');
+        } else {
+          showToast(json.message || 'Error updating mapping');
+        }
+      } catch {
+        showToast('Network error saving mapping');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (adminToken) {
+        setLoggedInState(true);
+        initAdminWorkspace();
+      } else {
+        setLoggedInState(false);
+      }
+    });
+  </script>
 </body>
 
 </html>

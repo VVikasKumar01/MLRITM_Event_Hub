@@ -1,193 +1,141 @@
-# 🚀 Valorous 2K26 — TechFest Website
+# College Events Hub & Valorous 2K26 Platform
 
-**Official TechFest of Marri Laxman Reddy Institute of Technology and Management, Hyderabad**
+> **Centralized College Event Discovery, Registration & Management Gateway**  
+> Built for Marri Laxman Reddy Institute of Technology and Management (MLRITM), Hyderabad.
 
 ---
 
-## 📁 Project Structure
+## 🌟 Platform Overview
+
+College Events Hub transforms the traditional single-fest site into an institutional, multi-category event registration engine. Students can explore both internal campus and external collegiate hackathons, conferences, technical paper presentations, cultural competitions, and sports tournaments.
+
+### Core Workflow
+1. **Discover:** Filter events by category, mode (Online / Offline / Hybrid), participation type (Individual / Team), or deadlines.
+2. **Review Details:** Inspect complete rules, guidelines, eligibility, team limits, and organizer credentials on dedicated event detail views.
+3. **Register:** Dynamic registration form auto-adapts to individual or team requirements. Real-time roll number auto-detection resolves the student's department branch (`A05` → CSE, `A66` → CSM, `A01` → Civil, etc.).
+4. **Institutional Save:** Data is validated and securely stored in MongoDB with a unique reference ID (`CEH-2026-XXXXXX`).
+5. **Safe Redirection:** If an external registration form is configured (e.g. Google Form or national hackathon portal), the student is presented with a clear advisory and redirected seamlessly to finish their organizer submission.
+6. **Confirmation:** Email notifications containing registration receipts, team member rosters, and external form links are dispatched automatically via Nodemailer.
+
+---
+
+## 🚀 Key Modules & Architecture
 
 ```
-valorous2k26/
-├── index.html          ← Landing Page (Home)
-├── events.html         ← Events Page (all 27+ events, search & filter)
-├── admin.html          ← Admin Dashboard (login: admin / valorous2k26)
-│
-└── backend/
-    ├── server.js       ← Express.js REST API
-    ├── package.json
-    └── .env.example    ← Copy to .env and configure
+valorous_2k26-main/
+├── index.html                 # Main Landing Page (Featured, Categories, Deadlines)
+├── events.html                # Centralized Discovery, Multi-filtering & Dynamic Modal
+├── event-details.html         # Dedicated Event Profile & Registration View
+├── admin.html                 # Enterprise Admin Dashboard, Analytics & CSV Export
+├── Backend/
+│   ├── server.js              # Modular Express App Entrypoint
+│   ├── models/
+│   │   ├── Event.js           # Multi-category Event Schema with Team bounds
+│   │   ├── Registration.js    # Team & Individual Registration Schema
+│   │   ├── Admin.js           # Admin Schema with Bcrypt Password Security
+│   │   └── Setting.js         # Configurable Platform & Branch Mappings
+│   ├── routes/
+│   │   ├── events.js          # Event Discovery, Search, CRUD
+│   │   ├── registrations.js   # Student Registration, Validation & CSV Export
+│   │   ├── admin.js           # Admin Auth (Bcrypt/JWT) & Analytics
+│   │   └── settings.js        # Dynamic Branch Mapping API
+│   ├── middleware/
+│   │   ├── auth.js            # JWT Bearer Token Verification
+│   │   └── rateLimiter.js     # Rate Limiting for Submissions & Login
+│   ├── utils/
+│   │   ├── branchDetector.js  # Roll Number to Branch Parser
+│   │   ├── safeRedirect.js    # Safe URL Protocol Validator
+│   │   ├── csvExporter.js     # Excel-compatible CSV Generator (UTF-8 BOM)
+│   │   └── emailService.js    # HTML Confirmation Email Dispatcher
+│   ├── create-admin.js        # CLI Admin Password Provisioning Script
+│   ├── seed-events.js         # Comprehensive 10-Category Event Seeder
+│   └── package.json           # Dependencies
 ```
 
 ---
 
-## 🌐 Frontend Pages
+## 🛠️ Technology Stack
 
-### 1. `index.html` — Landing Page
-- Animated hero with live countdown timer to April 15, 2026
-- Dark neon theme with grid background and glow orbs
-- Sections: About College · About Fest · Departments · Highlights
-- Smooth scroll reveal animations
-- Fully responsive (mobile/tablet/desktop)
-
-### 2. `events.html` — Events Page
-- 27 events across 9 departments (CSE, IT, CSD, CSM, CSC, ECE, EEE, MECH, CIVIL)
-- Live search bar — search by event name, department, or description
-- Department filter buttons
-- Event detail modal with full info (rules, coordinator, venue, prize)
-- Registration form (saves locally; connects to MongoDB via backend)
-
-### 3. `admin.html` — Admin Dashboard
-- Login: **admin** / **valorous2k26**
-- Add / Edit / Delete events
-- View all registrations
-- Analytics charts (events per dept, registrations chart)
-- Stats: total events, registrations, departments, prize pool
+* **Frontend:** HTML5, CSS3 (Modern Glassmorphic Dark Design, #0A0B0F, Electric Cyan & Purple), Vanilla JavaScript.
+* **Backend:** Node.js & Express.js (Modular MVC pattern).
+* **Database:** MongoDB with Mongoose ODM.
+* **Security:** Bcrypt.js password hashing, JWT authentication, express-rate-limit, safe URL redirection validation.
+* **Notifications:** Nodemailer (Gmail SMTP).
 
 ---
 
-## ⚙️ Backend Setup (Node.js + MongoDB)
+## ⚙️ Quick Start Guide
 
-### Prerequisites
-- Node.js v18+
-- MongoDB (local) or MongoDB Atlas (cloud)
+### 1. Prerequisites
+* Node.js v18+ installed
+* MongoDB connection URI (MongoDB Atlas or local `mongodb://localhost:27017`)
 
-### Installation
+### 2. Configure Environment (`Backend/.env`)
+```env
+JWT_SECRET=valorous2k26_super_secret_jwt_key_change_me
+MONGO_URI="mongodb+srv://<user>:<password>@cluster0.mongodb.net/valorous2k26?retryWrites=true&w=majority"
+PORT=5000
 
-```bash
-# Navigate to backend folder
-cd backend
+# Optional: Email confirmation credentials
+GMAIL_USER=your_email@gmail.com
+GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+```
 
-# Install dependencies
+### 3. Install Dependencies
+```powershell
+cd Backend
 npm install
-
-# Copy and configure environment variables
-cp .env.example .env
-# Edit .env and set your MONGO_URI and JWT_SECRET
 ```
 
-### Running the Server
+### 4. Seed Admin Account & Sample Events
+```powershell
+# Create or update an encrypted admin account:
+node create-admin.js admin admin123
 
-```bash
-# Production
-npm start
-
-# Development (auto-restart)
-npm run dev
+# (Optional) Seed rich sample events across all 10 categories:
+node seed-events.js
 ```
 
-Server runs on: `http://localhost:5000`
+### 5. Launch the Platform
+```powershell
+node server.js
+```
+Open **`http://localhost:5000`** in your browser.
 
 ---
 
-## 🔌 API Endpoints
+## 🏷️ Branch Auto-Detection Mapping
 
-### Events
-| Method | URL | Description |
-|--------|-----|-------------|
-| GET | `/api/events` | Get all events |
-| GET | `/api/events?dept=CSE` | Filter by department |
-| GET | `/api/events/:id` | Get single event |
-| POST | `/api/events` | Add event *(Admin only)* |
-| PUT | `/api/events/:id` | Update event *(Admin only)* |
-| DELETE | `/api/events/:id` | Delete event *(Admin only)* |
+The platform automatically infers the student's branch from their university roll number based on institutional codes:
 
-### Registrations
-| Method | URL | Description |
-|--------|-----|-------------|
-| POST | `/api/register` | Register for event |
-| GET | `/api/registrations` | All registrations *(Admin only)* |
+| Roll Code | Department Branch |
+| :---: | :---: |
+| `A05` | Computer Science & Engineering (CSE) |
+| `A66` | CS — Artificial Intelligence & Machine Learning (CSM) |
+| `A67` | CS — Data Science (CSD) |
+| `A62` | CS — Cloud Computing (CSC) |
+| `A12` | Information Technology (IT) |
+| `A04` | Electronics & Communication Engineering (ECE) |
+| `A02` | Electrical & Electronics Engineering (EEE) |
+| `A03` | Mechanical Engineering (MECH) |
+| `A01` | Civil Engineering |
 
-### Admin
-| Method | URL | Description |
-|--------|-----|-------------|
-| POST | `/api/admin/login` | Admin login → returns JWT |
-| GET | `/api/admin/analytics` | Dashboard analytics *(Admin only)* |
-
-**Admin Authentication:** Include JWT token in headers:
-```
-Authorization: Bearer <your_token>
-```
+*Administrators can modify or extend these mappings directly from the Admin Dashboard (`admin.html` → Branch Mapping).*
 
 ---
 
-## 🗄️ MongoDB Collections
+## 🔒 Security Measures
 
-### Events Collection
-```json
-{
-  "eventName": "Code Clash",
-  "department": "CSE",
-  "shortDescription": "Competitive programming challenge",
-  "fullDescription": "Full event description...",
-  "rules": ["Rule 1", "Rule 2"],
-  "date": "April 15, 2026",
-  "venue": "Lab Block 3, Room 305",
-  "image": "/uploads/filename.jpg",
-  "emoji": "💻",
-  "coordinator": "Dr. Priya Sharma",
-  "contact": "+91 98765 43210",
-  "prize": "₹10,000"
-}
-```
-
-### Registrations Collection
-```json
-{
-  "name": "Rahul Kumar",
-  "email": "rahul@college.edu",
-  "phone": "9876543210",
-  "college": "MLRITM",
-  "department": "CSE",
-  "year": "3rd Year",
-  "eventId": "<ObjectId>",
-  "eventName": "Code Clash"
-}
-```
+1. **Bcrypt Password Encryption:** Admin passwords are automatically hashed with salted bcrypt rounds.
+2. **Safe URL Redirection:** External URLs are sanitized to permit only `http:` and `https:` protocols, preventing open-redirect and protocol hijacking.
+3. **Duplicate Prevention:** The backend checks roll numbers and email addresses to prevent intra-team duplication and duplicate submissions for the same event.
+4. **Submission Rate Limiting:** Built-in IP rate limiter throttles excessive POST requests.
+5. **Strict Admin Routes:** All event mutation, registration viewing, and data export endpoints are protected by JWT middleware.
 
 ---
 
-## 🎨 Design Features
+## 🌐 Production Deployment
 
-- **Dark TechFest Theme** — near-black backgrounds with neon accents
-- **Neon Colors** — Cyan `#00f5ff` · Magenta `#ff00aa` · Gold `#ffd700`
-- **Glassmorphism Cards** with hover glow effects
-- **CSS Grid** background overlay
-- **Orbitron** display font + **Rajdhani** body font
-- **Animated countdown timer**
-- **Scroll reveal** animations
-- **Clip-path** geometric button shapes
+* **Render / Railway:** Start command: `node Backend/server.js`. The backend automatically serves the frontend root.
+* **Vercel:** Static files served from repository root; API routes proxy to Express backend.
 
----
-
-## 🚀 Deployment
-
-### Frontend — Netlify / Vercel
-1. Upload `index.html`, `events.html`, `admin.html` to Netlify Drop
-2. Or connect your GitHub repo
-
-### Backend — Render
-1. Push `backend/` to GitHub
-2. Create new Web Service on [render.com](https://render.com)
-3. Set build command: `npm install`
-4. Set start command: `node server.js`
-5. Add environment variables from `.env`
-
-### Database — MongoDB Atlas
-1. Create free cluster at [mongodb.com/atlas](https://www.mongodb.com/atlas)
-2. Get connection string and set `MONGO_URI` in Render env vars
-
----
-
-## 📝 Customization
-
-| What to change | Where |
-|---|---|
-| Fest date (countdown) | `index.html` line with `targetDate` |
-| Event data | `events.html` → `const events = [...]` |
-| Admin password | `admin.html` → `ADMIN_CREDS` + `server.js` |
-| College details | `index.html` → footer section |
-| Prize pool | Event data in `events.html` |
-
----
-
-*Built for Valorous 2K26 — MLRITM TechFest 🏆*

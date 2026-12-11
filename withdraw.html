@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    if (localStorage.getItem('ceh_theme_mode') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Withdraw or cancel a student event registration on College Events Hub by submitting your Reference ID, registered email, and withdrawal reason for admin review.">
+  <title>Withdraw Registration — College Events Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/ui.js" defer></script>
+  <style>
+    .withdraw-main {
+      max-width: 760px;
+      margin: 112px auto 84px;
+      padding: 0 clamp(16px, 5vw, 24px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .page-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .page-title span {
+      color: var(--accent);
+    }
+
+    .page-sub {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 4vw, 34px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #0ea5e9, #14b8a6);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: var(--bg-input-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      background: var(--bg-input);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-field textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .char-hint {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .btn-action-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -6px rgba(2, 132, 199, 0.38);
+    }
+
+    .btn-action-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 26px -8px rgba(2, 132, 199, 0.48);
+    }
+
+    .btn-action-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-withdraw-danger {
+      width: 100%;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -6px rgba(220, 38, 38, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-withdraw-danger:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.45);
+    }
+
+    .btn-withdraw-danger:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .summary-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .reg-code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+    }
+
+    .status-chip.confirmed {
+      background: var(--success-soft);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-chip.pending {
+      background: var(--warm-soft);
+      color: var(--warm-text);
+      border: 1px solid var(--warm-border);
+    }
+
+    .status-chip.cancelled {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .summary-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-meta strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .notice-banner {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .notice-banner.pending {
+      background: var(--warm-soft);
+      border: 1px solid var(--warm-border);
+      color: var(--warm-text);
+    }
+
+    .notice-banner.cancelled {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .error-msg {
+      margin-top: 14px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- GLASSMORPHISM NAVIGATION BAR -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark">
+        <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </span>
+      <span>COLLEGE<span class="accent-word">EVENTS</span> HUB</span>
+    </a>
+
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme"></button>
+      <a href="index.html" class="nav-btn">
+        <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="events.html" class="nav-btn nav-btn-primary hide-xs arrow-nudge">
+        <span>Browse Events</span>
+        <span class="arrow">
+          <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="withdraw-main">
+    <header class="page-header">
+      <div class="page-tag hero-enter">
+        <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>
+        <span>Student Registration Cancellation</span>
+      </div>
+      <h1 class="page-title hero-enter hero-delay-1">Withdraw <span>Registration</span></h1>
+      <p class="page-sub hero-enter hero-delay-2">
+        Verify your Reference ID and registered email, then submit your cancellation reason. Once the event administrator receives and processes your reason, the withdrawal is completed.
+      </p>
+    </header>
+
+    <section class="glass-panel hero-enter hero-delay-3" aria-label="Registration lookup and withdrawal form">
+      <div class="step-badge">Step 1 · Verify Your Entry</div>
+      <form id="lookupForm" onsubmit="event.preventDefault(); lookupRegistration();">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="regIdInput">Registration Reference ID *</label>
+            <input type="text" id="regIdInput" placeholder="e.g. CEH-2026-AB12CD" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label for="regEmailInput">Registered College Email *</label>
+            <input type="email" id="regEmailInput" placeholder="student@mlritm.ac.in" autocomplete="email" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-action-primary arrow-nudge" id="btnLookup">
+          <span>Find My Registration</span>
+          <span class="arrow">
+            <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+      </form>
+
+      <div class="error-msg" id="lookupError" role="alert"></div>
+
+      <!-- Lookup Result & Withdrawal Form -->
+      <div class="result-card" id="resultCard" aria-live="polite">
+        <div class="summary-box">
+          <div class="summary-top">
+            <div>
+              <div class="reg-code" id="resRegId">CEH-2026-XXXXXX</div>
+              <h2 id="resEventTitle" style="font-family:var(--font-display);font-size:1.18rem;color:var(--text-primary);margin-top:4px;">Event Title</h2>
+            </div>
+            <span class="status-chip confirmed" id="resStatusBadge">Confirmed</span>
+          </div>
+          <div class="summary-meta">
+            <div><strong>Participation</strong><span id="resType">Individual</span></div>
+            <div><strong>Team Name</strong><span id="resTeam">—</span></div>
+            <div><strong>Members</strong><span id="resMembers">1</span></div>
+            <div><strong>Submitted On</strong><span id="resDate">—</span></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Reason Input -->
+        <div id="withdrawFormWrap">
+          <div class="step-badge">Step 2 · Reason for Withdrawal</div>
+          <form id="withdrawForm" onsubmit="event.preventDefault(); submitWithdrawalRequest();">
+            <div class="form-field" style="margin-bottom:14px;">
+              <label for="reasonInput">Reason for Cancellation / Withdrawal *</label>
+              <textarea id="reasonInput" maxlength="500" placeholder="Please explain why you need to withdraw from this event (minimum 10 characters)..." oninput="updateReasonCounter()" required></textarea>
+              <div class="char-hint">
+                <span>Sent directly to the Event Admin Dashboard</span>
+                <span id="reasonCount">0 / 500</span>
+              </div>
+            </div>
+            <button type="submit" class="btn-withdraw-danger" id="btnSubmitWithdraw">
+              <svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Submit Withdrawal Request</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Pending or Completed Status Notice -->
+        <div id="statusNoticeWrap" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = window.CEH_CONFIG.API_BASE;
+    const apiFetch = window.CEH_CONFIG.fetch;
+
+    let verifiedRecord = null;
+
+    function esc(val) {
+      return window.CEH_UI
+        ? window.CEH_UI.escapeHtml(val)
+        : String(val ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('lookupError');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function clearError() {
+      const box = document.getElementById('lookupError');
+      box.style.display = 'none';
+      box.textContent = '';
+    }
+
+    function updateReasonCounter() {
+      const len = document.getElementById('reasonInput').value.length;
+      document.getElementById('reasonCount').textContent = `${len} / 500`;
+    }
+
+    function renderLookupResult(data) {
+      verifiedRecord = data;
+      document.getElementById('resultCard').classList.add('visible');
+      document.getElementById('resRegId').textContent = data.registrationId;
+      document.getElementById('resEventTitle').textContent = data.eventTitle || 'Event Registration';
+      document.getElementById('resType').textContent = data.participationType || 'Individual';
+      document.getElementById('resTeam').textContent = data.teamName || '—';
+      document.getElementById('resMembers').textContent = data.totalMembers || 1;
+      document.getElementById('resDate').textContent = data.createdAt
+        ? new Date(data.createdAt).toLocaleDateString()
+        : '—';
+
+      const badge = document.getElementById('resStatusBadge');
+      const formWrap = document.getElementById('withdrawFormWrap');
+      const noticeWrap = document.getElementById('statusNoticeWrap');
+
+      if (data.registrationStatus === 'Cancelled' || data.withdrawalStatus === 'Completed') {
+        badge.className = 'status-chip cancelled';
+        badge.textContent = 'Withdrawn / Cancelled';
+        formWrap.style.display = 'none';
+        noticeWrap.style.display = 'block';
+        noticeWrap.innerHTML = `
+          <div class="notice-banner cancelled">
+            <div>
+              <strong>Withdrawal Completed</strong><br>
+              Your registration has been cancelled by the administrator and your seat has been released.<br>
+              ${data.withdrawalReason ? `<span style="display:block;margin-top:6px;"><strong>Reason submitted:</strong> ${esc(data.withdrawalReason)}</span>` : ''}
+              ${data.adminNote ? `<span style="display:block;margin-top:4px;"><strong>Admin note:</strong> ${esc(data.adminNote)}</span>` : ''}
+            </div>
+          </div>`;
+      } else if (data.withdrawalStatus === 'Pending') {
+        badge.className = 'status-chip pending';
+        badge.textContent = 'Pending Admin Review';
+        formWrap.style.display = 'none';
+        noticeWrap.style.display = 'block';
+        noticeWrap.innerHTML = `
+          <div class="notice-banner pending">
+            <div>
+              <strong>Withdrawal Request Received — Waiting for Admin Completion</strong><br>
+              Your cancellation reason has been sent to the Admin Dashboard. Once the administrator processes it, the withdrawal will be completed.<br>
+              <span style="display:block;margin-top:6px;"><strong>Submitted reason:</strong> ${esc(data.withdrawalReason)}</span>
+            </div>
+          </div>`;
+      } else {
+        badge.className = 'status-chip confirmed';
+        badge.textContent = data.registrationStatus || 'Confirmed';
+        formWrap.style.display = 'block';
+        noticeWrap.style.display = 'none';
+      }
+    }
+
+    async function lookupRegistration() {
+      clearError();
+      const registrationId = document.getElementById('regIdInput').value.trim().toUpperCase();
+      const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
+      const btn = document.getElementById('btnLookup');
+
+      if (!registrationId || !email) {
+        showError('Please enter both your Registration Reference ID and registered email.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'Searching...';
+      try {
+        const res = await apiFetch(`${API_BASE}/registrations/lookup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ registrationId, email })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          document.getElementById('resultCard').classList.remove('visible');
+          showError(json.message || 'Registration not found.');
+          return;
+        }
+        renderLookupResult(json.data);
+      } catch {
+        showError('Unable to reach server. Please ensure the backend is running.');
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('span').textContent = 'Find My Registration';
+      }
+    }
+
+    async function submitWithdrawalRequest() {
+      clearError();
+      if (!verifiedRecord) return;
+
+      const registrationId = document.getElementById('regIdInput').value.trim().toUpperCase();
+      const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
+      const reason = document.getElementById('reasonInput').value.trim();
+
+      if (reason.length < 10) {
+        showError('Please enter a withdrawal reason of at least 10 characters.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitWithdraw');
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'Sending Request...';
+
+      try {
+        const res = await apiFetch(`${API_BASE}/registrations/withdraw-request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ registrationId, email, reason })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          showError(json.message || 'Could not submit withdrawal request.');
+          return;
+        }
+        renderLookupResult({
+          ...verifiedRecord,
+          withdrawalStatus: 'Pending',
+          withdrawalReason: reason
+        });
+      } catch {
+        showError('Network error while submitting withdrawal request.');
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('span').textContent = 'Submit Withdrawal Request';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (id) document.getElementById('regIdInput').value = id.trim().toUpperCase();
+    });
+  </script>
+</body>
+
+</html>
