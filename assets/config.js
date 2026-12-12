@@ -1,7 +1,7 @@
 // College Events Hub — Central API Endpoint & Render Cold-Start Resilience
 (function () {
   // Update this origin if your Render service URL uses a different subdomain
-  const RENDER_BACKEND_ORIGIN = 'https://mlritm-event-hub-api.onrender.com';
+  const RENDER_BACKEND_ORIGIN = 'https://mlritm-event-hub.onrender.com';
 
   function resolveApiBase() {
     if (typeof window.CEH_CUSTOM_API_BASE === 'string' && window.CEH_CUSTOM_API_BASE) {
