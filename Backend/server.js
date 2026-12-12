@@ -62,7 +62,7 @@ app.use((req, res, next) => {
 // ─── RESTRICTED CORS ALLOWLIST (Supports exact origins & https://* wildcard patterns) ───
 const configuredOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')
-  .map(s => s.trim())
+  .map(s => s.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 const defaultOrigins = [
   ...(!IS_PROD ? [`http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`] : []),
