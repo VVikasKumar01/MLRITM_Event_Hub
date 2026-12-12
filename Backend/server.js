@@ -59,19 +59,23 @@ app.use((req, res, next) => {
   next();
 });
 
-// ─── RESTRICTED CORS ALLOWLIST (Supports exact origins & https://*.subdomain entries) ───
+// ─── RESTRICTED CORS ALLOWLIST (Supports exact origins & https://* wildcard patterns) ───
 const configuredOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')
   .map(s => s.trim())
   .filter(Boolean);
-const defaultDevOrigins = [
-  `http://localhost:${PORT}`,
-  `http://127.0.0.1:${PORT}`
+const defaultOrigins = [
+  ...(!IS_PROD ? [`http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`] : []),
+  'https://mlritm-event-hub.onrender.com',
+  'https://mlritm-event-hub.vercel.app',
+  'https://mlritm-event-hub-*.vercel.app'
 ];
-const originPatterns = (configuredOrigins.length ? configuredOrigins : defaultDevOrigins).map(entry => {
-  if (entry.startsWith('https://*.')) {
-    const suffix = entry.slice('https://*.'.length).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(`^https://[a-z0-9-]+\\.${suffix}$`, 'i');
+const originPatterns = (configuredOrigins.length ? configuredOrigins : defaultOrigins).map(entry => {
+  if (entry.startsWith('https://') && entry.includes('*')) {
+    const escaped = entry
+      .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\*/g, '[a-z0-9-]+');
+    return new RegExp(`^${escaped}$`, 'i');
   }
   return entry;
 });
