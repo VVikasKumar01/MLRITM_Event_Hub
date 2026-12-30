@@ -1,6 +1,6 @@
 // Backend/seed-events.js
-// Run: node seed-events.js
-// Populates rich sample events across categories with both individual & team participation
+// Run: node Backend/seed-events.js [--replace]
+// Populates live & upcoming 2027 events open for registration
 const mongoose = require('mongoose');
 const dns = require('dns');
 const path = require('path');
@@ -13,312 +13,318 @@ try {
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/valorous2k26';
 const { Event } = require('./models/Event');
 
-const SAMPLE_EVENTS = [
+const LIVE_EVENTS = [
   {
-    title: 'HackSprint 2026: 24-Hour AI & Web3 Hackathon',
-    eventName: 'HackSprint 2026: 24-Hour AI & Web3 Hackathon',
+    title: 'India AI Fest 2027: National AI Hackathon & Robothon',
+    eventName: 'India AI Fest 2027: National AI Hackathon & Robothon',
     category: 'Hackathons',
-    organizer: 'Department of Computer Science & Engineering · MLRITM',
-    mode: 'Offline',
-    venue: 'MLRITM Innovation Hub & CSE Lab Block 3',
-    eventDate: 'April 15–16, 2026 (Starts 09:00 AM)',
-    registrationDeadline: '2026-04-10T23:59:00',
+    organizer: 'IAMAI & Nitte Meenakshi Institute of Technology (NMIT), Bengaluru',
+    mode: 'Hybrid',
+    venue: 'Online Screening · Grand Finale at Bengaluru',
+    eventDate: 'February 15–17, 2027',
+    registrationDeadline: '2027-01-31T23:59:00',
     participationType: 'Team',
     minTeamSize: 2,
     maxTeamSize: 4,
-    originalRegistrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc-BM0zNPxkb_yivh8wn2MgNddvRvMFWdcYmYTQvU4rnnxS1A/viewform',
-    officialWebsite: 'https://www.mlritm.ac.in/hacksprint2026',
-    eligibility: 'Open to all engineering students (B.Tech / M.Tech / MCA)',
-    shortDescription: 'Build real-world prototypes tackling AI, Decentralized Systems, and Smart Campus challenges in a high-intensity 24-hour sprint.',
-    fullDescription: 'HackSprint 2026 is MLRITM\'s flagship annual hackathon bringing together passionate developers, designers, and innovators. Teams will be given problem statements on the morning of Day 1 and have exactly 24 hours to architect, code, and deploy a functioning prototype. Mentors from top tech firms will be present on-site throughout the night.',
+    originalRegistrationUrl: 'https://www.indiaaifest.com',
+    officialWebsite: 'https://www.indiaaifest.com',
+    eligibility: 'Open to undergraduate and postgraduate engineering & tech student teams across India',
+    shortDescription: 'National-level AI Hackathon and Robothon spanning 11 industry AI tracks with up to ₹4,50,000 in total prizes.',
+    fullDescription: 'Organised by the Internet and Mobile Association of India (IAMAI) in partnership with NMIT Bengaluru, India AI Fest 2027 brings student innovators together across 11 industry-focused Artificial Intelligence and Robotics tracks. Shortlisted prototypes advance from online evaluation to the grand finale in Bengaluru.',
     rules: [
-      'Teams must consist of 2 to 4 members from any accredited institution.',
-      'All code and assets must be written during the 24-hour hackathon window.',
-      'Pre-existing libraries, open-source frameworks, and APIs are permitted with proper attribution.',
-      'Mandatory check-ins at 6-hour intervals with designated mentors.',
-      'Working prototype and a 5-minute live demo required for final jury judging.'
+      'Teams of 2 to 4 student members.',
+      'Select from 11 official AI & Robotics problem tracks.',
+      'Online prototype evaluation takes place prior to the February 15, 2027 finals.',
+      'Complete institutional registration here and submit final pitch materials on the official portal.'
     ],
-    poster: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹35,000 Total Cash Prize + Internship Interviews',
-    coordinator: 'Prof. Rahul Mehta & Dr. Priya Sharma',
-    contact: '+91 98765 11111 / +91 98765 43210',
+    poster: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+    prize: 'Up to ₹4,50,000 Total Prize Pool',
+    coordinator: 'IAMAI & NMIT Organizing Committee · Campus SPOC',
+    contact: 'events@mlritm.ac.in',
     status: 'Published',
     featured: true,
     department: 'CSE',
     eventType: 'Technical'
   },
   {
-    title: 'Code Clash: Speed Algorithmic Programming Championship',
-    eventName: 'Code Clash: Speed Algorithmic Programming Championship',
-    category: 'Coding Competitions',
-    organizer: 'Coding & Algorithms Club · IT Department',
-    mode: 'Offline',
-    venue: 'IT Systems Lab 201 & 202',
-    eventDate: 'April 15, 2026 (10:00 AM – 01:00 PM)',
-    registrationDeadline: '2026-04-12T18:00:00',
-    participationType: 'Individual',
-    minTeamSize: 1,
-    maxTeamSize: 1,
-    originalRegistrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc-BM0zNPxkb_yivh8wn2MgNddvRvMFWdcYmYTQvU4rnnxS1A/viewform',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Individual students across all branches and years',
-    shortDescription: 'Solve 6 complex data structures and algorithmic puzzles under intense time pressure.',
-    fullDescription: 'Code Clash puts your raw algorithmic intuition, speed, and edge-case handling to the test. Hosted on an isolated automated evaluation platform, participants will solve problems ranging from dynamic programming and graph algorithms to number theory.',
+    title: 'HACK 2027: SIMATS National-Level Hybrid Hackathon',
+    eventName: 'HACK 2027: SIMATS National-Level Hybrid Hackathon',
+    category: 'External College Events',
+    organizer: 'SIMATS Engineering (Saveetha School of Engineering), Chennai',
+    mode: 'Hybrid',
+    venue: 'Online Screening · 24-Hour Offline Finale at SIMATS Chennai',
+    eventDate: 'February 18–19, 2027',
+    registrationDeadline: '2027-01-25T23:59:00',
+    participationType: 'Team',
+    minTeamSize: 3,
+    maxTeamSize: 4,
+    originalRegistrationUrl: 'https://hack2027.in',
+    officialWebsite: 'https://hack2027.in',
+    eligibility: 'Open to UG & PG engineering and science students in teams of 3–4 members',
+    shortDescription: 'Flagship national hybrid hackathon featuring free entry, idea screening, and a 24-hour offline finale in Chennai.',
+    fullDescription: 'Hosted by SIMATS Engineering, HACK 2027 brings together 1,000+ student developers from across India. After online idea and PPT shortlisting in late January, selected teams compete in a 24-hour offline grand finale in Chennai.',
     rules: [
-      'Individual participation only.',
-      'Allowed languages: C, C++, Java, Python 3, Rust.',
-      'Strict penalty for incorrect submissions (time penalty).',
-      'Plagiarism or tab switching automatically disqualifies the participant.'
+      'Teams must consist of 3 to 4 members.',
+      'Free registration with mandatory idea/PPT submission during screening.',
+      'Original code and working prototypes must be built for the finale.'
     ],
-    poster: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹12,000 Cash + Gold Medal + Certificate of Excellence',
-    coordinator: 'Prof. Sneha Rao',
-    contact: '+91 87654 32100',
+    poster: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
+    prize: 'National Winner Trophies, Cash Awards & Certificates',
+    coordinator: 'SIMATS Hackathon Team',
+    contact: 'events@mlritm.ac.in',
     status: 'Published',
     featured: true,
+    department: 'CSE',
+    eventType: 'Technical'
+  },
+  {
+    title: 'HackTU 8.0: 25-Hour Flagship Coding Hackathon',
+    eventName: 'HackTU 8.0: 25-Hour Flagship Coding Hackathon',
+    category: 'Hackathons',
+    organizer: 'Thapar Institute of Engineering & Technology (TIET), Patiala',
+    mode: 'Offline',
+    venue: 'TIET Campus, Patiala, Punjab',
+    eventDate: 'February 6–7, 2027 (25 Hours)',
+    registrationDeadline: '2027-01-18T23:59:00',
+    participationType: 'Team',
+    minTeamSize: 2,
+    maxTeamSize: 4,
+    originalRegistrationUrl: 'https://hacktu-8.devfolio.co',
+    officialWebsite: 'https://hacktu-8.devfolio.co',
+    eligibility: 'Open to university and engineering college students across India',
+    shortDescription: '25-hour annual coding and product-building hackathon hosted by TIET coding societies with ~₹1,70,000 in prizes.',
+    fullDescription: 'HackTU 8.0 is one of North India’s premier university-run hackathons, bringing developers and designers together for a 25-hour sprint with industry mentors, workshops, and sponsored bounties.',
+    rules: [
+      'Teams of 2 to 4 student builders.',
+      'Complete Devfolio team verification before the January 18 deadline.',
+      'Bring valid college ID cards and laptops for the 25-hour sprint.'
+    ],
+    poster: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
+    prize: '₹1,70,000+ Prize Pool & Sponsored Bounties',
+    coordinator: 'Creative Computing Society, TIET',
+    contact: 'events@mlritm.ac.in',
+    status: 'Published',
+    featured: true,
+    department: 'CSE',
+    eventType: 'Technical'
+  },
+  {
+    title: 'Lokmanya TechFest 2027: State-Level 24H Hackathon',
+    eventName: 'Lokmanya TechFest 2027: State-Level 24H Hackathon',
+    category: 'External College Events',
+    organizer: 'Lokmanya Institute (Supported by GUJCOST & DST Gujarat)',
+    mode: 'Offline',
+    venue: 'Ahmedabad, Gujarat',
+    eventDate: 'February 1, 2027',
+    registrationDeadline: '2027-01-14T23:59:00',
+    participationType: 'Team',
+    minTeamSize: 2,
+    maxTeamSize: 4,
+    originalRegistrationUrl: 'https://unstop.com',
+    officialWebsite: 'https://unstop.com',
+    eligibility: 'Open to college engineering and computer application student teams',
+    shortDescription: '24-hour innovation marathon across AI/ML, Cybersecurity, Healthcare, Smart Cities, and FinTech.',
+    fullDescription: 'Supported by GUJCOST & DST Gujarat, Lokmanya TechFest 2027 challenges shortlisted student teams to build practical software and hardware solutions over 24 hours across five critical technology domains.',
+    rules: [
+      'Teams of 2 to 4 students.',
+      'Free registration for shortlisted teams.',
+      'Solutions must address AI/ML, Cybersecurity, Healthcare, Smart Cities, or FinTech.'
+    ],
+    poster: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=80',
+    prize: '₹40,000+ Cash Prize Pool & Recognition',
+    coordinator: 'Lokmanya TechFest Organizing Cell',
+    contact: 'events@mlritm.ac.in',
+    status: 'Published',
+    featured: false,
     department: 'IT',
     eventType: 'Technical'
   },
   {
-    title: 'Edge AI & Autonomous Robotics Workshop',
-    eventName: 'Edge AI & Autonomous Robotics Workshop',
-    category: 'Workshops',
-    organizer: 'Department of ECE & IEEE Student Branch',
-    mode: 'Hybrid',
-    venue: 'ECE Innovation Studio & Online Live Stream',
-    eventDate: 'April 14, 2026 (09:30 AM – 04:30 PM)',
-    registrationDeadline: '2026-04-13T20:00:00',
+    title: 'SSOJet Hackathon India 2027: B2B SaaS Build Challenge',
+    eventName: 'SSOJet Hackathon India 2027: B2B SaaS Build Challenge',
+    category: 'Coding Competitions',
+    organizer: 'SSOJet Developer Ecosystem',
+    mode: 'Online',
+    venue: 'Remote / Online Submission Portal',
+    eventDate: 'January 1 – February 28, 2027',
+    registrationDeadline: '2027-02-20T23:59:00',
     participationType: 'Individual',
     minTeamSize: 1,
     maxTeamSize: 1,
-    originalRegistrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc-BM0zNPxkb_yivh8wn2MgNddvRvMFWdcYmYTQvU4rnnxS1A/viewform',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Open to 1st, 2nd, 3rd, and 4th-year engineering students',
-    shortDescription: 'Hands-on practical training on deploying TinyML models on microcontrollers and embedded ROS platforms.',
-    fullDescription: 'Learn how to train lightweight machine learning vision models and run real-time inference on edge hardware (ESP32-CAM and Raspberry Pi). Every offline attendee gets hardware access during the lab session.',
+    originalRegistrationUrl: 'https://ssojet.com/hackathon-in-india-2027',
+    officialWebsite: 'https://ssojet.com/hackathon-in-india-2027',
+    eligibility: 'Open to Indian student developers and software builders',
+    shortDescription: 'Build and ship a functional B2B SaaS product integrating SSOJet authentication for ₹100K+ prizes & SWE interviews.',
+    fullDescription: 'A nationwide online build challenge focused on production-ready B2B SaaS engineering. Top 50 performers unlock software engineering interview pathways alongside ₹100K+ in cash prizes.',
     rules: [
-      'Laptops with Python 3.9+ installed are mandatory for practical sessions.',
-      'Physical component kits will be loaned during laboratory exercises.',
-      'Certificate of completion issued to attendees completing all three lab modules.'
+      'Individual submission with live deployed web app and public repository.',
+      'Must integrate SSOJet sign-in flow cleanly.',
+      'Submit working demo video and documentation before February 28, 2027.'
     ],
-    poster: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
-    prize: 'Hardware Kit Giveaways + Certified Credentials',
-    coordinator: 'Dr. Venkat Reddy',
-    contact: '+91 97000 11111',
-    status: 'Published',
-    featured: false,
-    department: 'ECE',
-    eventType: 'Technical'
-  },
-  {
-    title: 'Project Expo 2026: Inter-College Engineering Innovation Showcase',
-    eventName: 'Project Expo 2026: Inter-College Engineering Innovation Showcase',
-    category: 'Project Competitions',
-    organizer: 'R&D Cell & Institutional Innovation Council · MLRITM',
-    mode: 'Offline',
-    venue: 'MLRITM Central Auditorium & Quadrangle',
-    eventDate: 'April 16, 2026 (10:00 AM – 05:00 PM)',
-    registrationDeadline: '2026-04-11T23:59:00',
-    participationType: 'Team',
-    minTeamSize: 2,
-    maxTeamSize: 4,
-    originalRegistrationUrl: '',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Diploma, B.Tech, M.Tech, and MCA student teams',
-    shortDescription: 'Exhibit your working prototypes, hardware projects, software systems, and patentable engineering innovations.',
-    fullDescription: 'A mega exhibition open to engineering teams across Telangana and Andhra Pradesh. Showcase your hardware or software project to industry judges, investors, and faculty panels.',
-    rules: [
-      'Teams of 2 to 4 members.',
-      'Must have a working prototype or simulation demonstration.',
-      'Standard poster size (3ft x 2ft) summarizing objective, methodology, and results.',
-      'Power supply and tables provided on site.'
-    ],
-    poster: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹25,000 for 1st Place · ₹15,000 for 2nd Place · Incubation Support',
-    coordinator: 'Dr. Kiran Babu & Dr. Anil Kumar',
-    contact: '+91 95000 11111',
-    status: 'Published',
-    featured: true,
-    department: 'MECH',
-    eventType: 'Technical'
-  },
-  {
-    title: 'Smart City Structural Design & Concrete Challenge',
-    eventName: 'Smart City Structural Design & Concrete Challenge',
-    category: 'Technical Events',
-    organizer: 'Department of Civil Engineering',
-    mode: 'Offline',
-    venue: 'Civil CAD Studio & Materials Testing Lab',
-    eventDate: 'April 15, 2026 (11:00 AM – 04:00 PM)',
-    registrationDeadline: '2026-04-12T17:00:00',
-    participationType: 'Team',
-    minTeamSize: 2,
-    maxTeamSize: 3,
-    originalRegistrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc-BM0zNPxkb_yivh8wn2MgNddvRvMFWdcYmYTQvU4rnnxS1A/viewform',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Civil & Mechanical engineering undergraduates',
-    shortDescription: 'Design an earthquake-resistant model and test innovative high-strength sustainable concrete proportions.',
-    fullDescription: 'A multi-round competition challenging students to calculate loads, model safe designs in AutoCAD / STAAD.Pro, and cast test cylinders assessed for compression strength at the testing lab.',
-    rules: [
-      'Teams of 2 or 3 members.',
-      'Design phase: 2 hours in CAD lab.',
-      'Testing phase: 24-hour cured strength evaluation.'
-    ],
-    poster: 'https://images.unsplash.com/photo-1541888946425-d0fbb186156f?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹10,000 Cash + Trophy',
-    coordinator: 'Prof. Sunitha Reddy',
-    contact: '+91 94000 22222',
-    status: 'Published',
-    featured: false,
-    department: 'CIVIL',
-    eventType: 'Technical'
-  },
-  {
-    title: 'National Startup Pitch & B-Plan Championship',
-    eventName: 'National Startup Pitch & B-Plan Championship',
-    category: 'Seminars and Conferences',
-    organizer: 'Department of MBA & Entrepreneurship Cell',
-    mode: 'Hybrid',
-    venue: 'MBA Executive Seminar Hall',
-    eventDate: 'April 15, 2026 (02:00 PM – 06:00 PM)',
-    registrationDeadline: '2026-04-10T20:00:00',
-    participationType: 'Team',
-    minTeamSize: 2,
-    maxTeamSize: 4,
-    originalRegistrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc-BM0zNPxkb_yivh8wn2MgNddvRvMFWdcYmYTQvU4rnnxS1A/viewform',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Open to all UG and PG students with viable business models',
-    shortDescription: 'Pitch your breakthrough startup idea to venture capitalists, angel investors, and seasoned founders.',
-    fullDescription: 'Pitch your business idea with financial projections, market sizing, and go-to-market plan. Top teams receive direct angel investor consideration and incubation space.',
-    rules: [
-      'Teams of 2 to 4 members.',
-      '10-minute slide pitch + 5-minute Q&A with judge panel.',
-      'Executive summary PDF submission prior to event day.'
-    ],
-    poster: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹20,000 Cash + Seed Grant Opportunities',
-    coordinator: 'Dr. Sunita Kapoor',
-    contact: '+91 93000 11111',
-    status: 'Published',
-    featured: false,
-    department: 'MBA',
-    eventType: 'Non-Technical'
-  },
-  {
-    title: 'Battle of the Bands & Battle of Steps: Cultural Fest',
-    eventName: 'Battle of the Bands & Battle of Steps: Cultural Fest',
-    category: 'Cultural Events',
-    organizer: 'Student Activity Council & Cultural Club',
-    mode: 'Offline',
-    venue: 'MLRITM Open Air Theatre',
-    eventDate: 'April 16, 2026 (Starts 05:00 PM)',
-    registrationDeadline: '2026-04-13T23:59:00',
-    participationType: 'Team',
-    minTeamSize: 3,
-    maxTeamSize: 8,
-    originalRegistrationUrl: '',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Collegiate music and dance crews',
-    shortDescription: 'Live high-energy acoustic, rock, and choreography battle under the stars.',
-    fullDescription: 'The grand finale of the fest featuring top campus bands and dance crews competing for the trophy and a showcase spot on the DJ night stage.',
-    rules: [
-      'Teams of 3 to 8 members.',
-      'Performance time: 10 minutes maximum including sound check.',
-      'No explicit language or gestures allowed.'
-    ],
-    poster: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹20,000 + Best Band & Best Choreography Trophies',
-    coordinator: 'Prof. Varun Singh',
-    contact: '+91 92000 11111',
-    status: 'Published',
-    featured: true,
-    department: 'PACE',
-    eventType: 'Non-Technical'
-  },
-  {
-    title: 'Inter-College E-Sports & BGMI LAN Tournament',
-    eventName: 'Inter-College E-Sports & BGMI LAN Tournament',
-    category: 'Sports Events',
-    organizer: 'Gaming Society & Physical Education Department',
-    mode: 'Offline',
-    venue: 'Indoor Sports Arena & Gaming Lounge',
-    eventDate: 'April 15, 2026 (01:00 PM – 07:00 PM)',
-    registrationDeadline: '2026-04-12T23:59:00',
-    participationType: 'Team',
-    minTeamSize: 4,
-    maxTeamSize: 4,
-    originalRegistrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc-BM0zNPxkb_yivh8wn2MgNddvRvMFWdcYmYTQvU4rnnxS1A/viewform',
-    officialWebsite: 'https://www.mlritm.ac.in',
-    eligibility: 'Open to verified college students with valid college ID',
-    shortDescription: 'LAN tournament featuring BGMI and Valorant 5v5 custom lobby brackets.',
-    fullDescription: 'Compete in high-stakes tactical LAN matches with live spectator casting and projection on the big screens.',
-    rules: [
-      'Squad of 4 players (no substitutes allowed mid-bracket).',
-      'BYOD (Bring Your Own Device) for mobile games; wired internet supplied.',
-      'Zero tolerance for emulators, third-party software, or toxicity.'
-    ],
-    poster: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
-    prize: '₹15,000 Cash Pool + Gaming Accessories',
-    coordinator: 'Prof. Ajay Sharma',
-    contact: '+91 95000 22222',
-    status: 'Published',
-    featured: false,
-    department: 'MECH',
-    eventType: 'Non-Technical'
-  },
-  {
-    title: 'Smart India Hackathon 2026 Internal Scrutiny & Qualifier',
-    eventName: 'Smart India Hackathon 2026 Internal Scrutiny & Qualifier',
-    category: 'External College Events',
-    organizer: 'AICTE / MoE Innovation Cell & MLRITM SPOC',
-    mode: 'Hybrid',
-    venue: 'Conference Hall A & Google Meet',
-    eventDate: 'April 20, 2026 (10:00 AM – 05:00 PM)',
-    registrationDeadline: '2026-04-18T23:59:00',
-    participationType: 'Team',
-    minTeamSize: 6,
-    maxTeamSize: 6,
-    originalRegistrationUrl: 'https://www.sih.gov.in',
-    officialWebsite: 'https://www.sih.gov.in',
-    eligibility: 'Teams of 6 students with at least 1 female team member as per SIH guidelines',
-    shortDescription: 'Internal collegiate nomination round for the prestigious Smart India Hackathon 2026.',
-    fullDescription: 'Mandatory internal college qualifier for all students aiming to represent MLRITM at the national Smart India Hackathon. Evaluated by senior faculty and certified SIH jury evaluators.',
-    rules: [
-      'Exactly 6 members per team.',
-      'At least one female member is mandatory.',
-      'Must align with an official SIH 2026 problem statement.'
-    ],
-    poster: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=80',
-    prize: 'Official Institutional Nomination to SIH National Portal',
-    coordinator: 'Dr. Meher Vani & Prof. Arun Verma',
-    contact: '+91 92000 22222',
+    poster: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+    prize: '₹1,00,000+ Cash Pool + SWE Internship/Role Interviews',
+    coordinator: 'SSOJet Developer Relations',
+    contact: 'events@mlritm.ac.in',
     status: 'Published',
     featured: true,
     department: 'CSE',
+    eventType: 'Technical'
+  },
+  {
+    title: 'HackIndia Originals: FIN//NEXT 2027 (Web3 & FinTech)',
+    eventName: 'HackIndia Originals: FIN//NEXT 2027 (Web3 & FinTech)',
+    category: 'Technical Events',
+    organizer: 'HackIndia Community & Partner Ecosystems',
+    mode: 'Online',
+    venue: 'Virtual Buildathon · HackIndia Portal',
+    eventDate: 'January 17 – February 27, 2027',
+    registrationDeadline: '2027-02-15T23:59:00',
+    participationType: 'Team',
+    minTeamSize: 2,
+    maxTeamSize: 4,
+    originalRegistrationUrl: 'https://hackindia.org',
+    officialWebsite: 'https://hackindia.org',
+    eligibility: 'Open to undergraduate and postgraduate developers across India',
+    shortDescription: 'National online hackathon dedicated to next-generation FinTech rails, Web3 infrastructure, and Open Innovation.',
+    fullDescription: 'FIN//NEXT 2027 by HackIndia Originals invites teams to design decentralized finance tooling, digital payment workflows, and open innovation architectures remotely over a 6-week build window.',
+    rules: [
+      'Teams of 2 to 4 participants.',
+      'All project code and demo artifacts must be submitted via HackIndia.',
+      'Plagiarism or pre-submitted builds are disqualified.'
+    ],
+    poster: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80',
+    prize: 'FinTech & Web3 Cash Grants + Certificates',
+    coordinator: 'HackIndia Originals Team',
+    contact: 'events@mlritm.ac.in',
+    status: 'Published',
+    featured: false,
+    department: 'CSD',
+    eventType: 'Technical'
+  },
+  {
+    title: 'Bengaluru Hacks 2027: Agentic AI & Web Innovation',
+    eventName: 'Bengaluru Hacks 2027: Agentic AI & Web Innovation',
+    category: 'Technical Events',
+    organizer: 'Bengaluru Hacks · Hosted on Unstop',
+    mode: 'Hybrid',
+    venue: 'Online Idea & Prototype Round · Finale in Bengaluru',
+    eventDate: 'February 2027 (Grand Finale Late Feb)',
+    registrationDeadline: '2027-02-10T23:59:00',
+    participationType: 'Team',
+    minTeamSize: 2,
+    maxTeamSize: 4,
+    originalRegistrationUrl: 'https://unstop.com',
+    officialWebsite: 'https://unstop.com',
+    eligibility: 'Open to college engineering students across India',
+    shortDescription: 'Multi-round Agentic AI, Artificial Intelligence, and Web Engineering hackathon culminating in Bengaluru.',
+    fullDescription: 'Bengaluru Hacks 2027 kicks off with an online idea submission stage, followed by mentored prototype building and an in-person grand showdown in late February 2027.',
+    rules: [
+      'Teams of 2 to 4 students.',
+      'Complete Unstop team verification during the initial idea round.',
+      'Working Agentic AI or Web application required for finale judging.'
+    ],
+    poster: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
+    prize: 'Cash Awards, Cloud Credits & Recognition',
+    coordinator: 'Bengaluru Hacks Organizing Team',
+    contact: 'events@mlritm.ac.in',
+    status: 'Published',
+    featured: true,
+    department: 'CSM',
+    eventType: 'Technical'
+  },
+  {
+    title: 'Project Jupyter AI/ML Challenge — AIT Pune',
+    eventName: 'Project Jupyter AI/ML Challenge — AIT Pune',
+    category: 'Project Competitions',
+    organizer: 'Army Institute of Technology (AIT), Pune · Hosted on Unstop',
+    mode: 'Online',
+    venue: 'Online Evaluation Portal (Unstop)',
+    eventDate: 'March 2027',
+    registrationDeadline: '2027-03-01T23:59:00',
+    participationType: 'Individual',
+    minTeamSize: 1,
+    maxTeamSize: 1,
+    originalRegistrationUrl: 'https://unstop.com',
+    officialWebsite: 'https://unstop.com',
+    eligibility: 'Individual college students interested in Machine Learning and Data Science',
+    shortDescription: 'Solo online AI and Machine Learning notebook competition hosted by AIT Pune via Unstop.',
+    fullDescription: 'Demonstrate applied data science, exploratory modeling, and reproducible machine learning workflows using Python and Jupyter notebooks in this inter-college competition from AIT Pune.',
+    rules: [
+      'Solo participation only.',
+      'Submissions must be reproducible Jupyter notebooks with documented metrics.',
+      'Strict adherence to originality and dataset usage rules.'
+    ],
+    poster: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+    prize: 'Winner Cash Prizes & AIT Merit Certificates',
+    coordinator: 'AIT Pune Tech Board',
+    contact: 'events@mlritm.ac.in',
+    status: 'Published',
+    featured: false,
+    department: 'CSD',
+    eventType: 'Technical'
+  },
+  {
+    title: 'PROMPT TIME 2027: Voice, Image & Video AI Hackathon',
+    eventName: 'PROMPT TIME 2027: Voice, Image & Video AI Hackathon',
+    category: 'Workshops',
+    organizer: 'HackIndia Multimodal AI Track',
+    mode: 'Online',
+    venue: 'Virtual Build Track',
+    eventDate: 'February 28 – March 27, 2027',
+    registrationDeadline: '2027-02-25T23:59:00',
+    participationType: 'Team',
+    minTeamSize: 1,
+    maxTeamSize: 4,
+    originalRegistrationUrl: 'https://hackindia.org',
+    officialWebsite: 'https://hackindia.org',
+    eligibility: 'Open to college builders exploring generative voice, image, and video pipelines',
+    shortDescription: 'Multimodal Generative AI sprint dedicated to real-time voice agents, computer vision, and video synthesis.',
+    fullDescription: 'Build creative or enterprise applications combining speech synthesis, vision models, and generative video workflows across a month-long online hackathon.',
+    rules: [
+      'Solo or teams up to 4 members.',
+      'Working multimodal demo and architecture walkthrough required.',
+      'Open-source and API toolchains permitted with proper attribution.'
+    ],
+    poster: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
+    prize: 'Cash Awards, AI API Credits & Certificates',
+    coordinator: 'HackIndia Multimodal Organizing Team',
+    contact: 'events@mlritm.ac.in',
+    status: 'Published',
+    featured: true,
+    department: 'ECE',
     eventType: 'Technical'
   }
 ];
 
 async function seed() {
+  const shouldReplace = process.argv.includes('--replace');
   await mongoose.connect(MONGO_URI);
   console.log('✅ Connected to MongoDB for seeding');
 
-  for (const item of SAMPLE_EVENTS) {
+  const keepIds = [];
+  for (const item of LIVE_EVENTS) {
     const existing = await Event.findOne({
       $or: [{ title: item.title }, { eventName: item.eventName }]
     });
 
     if (existing) {
-      console.log(`Updating existing event: ${item.title}`);
+      console.log(`Updating live event: ${item.title}`);
       await Event.updateOne({ _id: existing._id }, { $set: item });
+      keepIds.push(existing._id);
     } else {
-      console.log(`Inserting new event: ${item.title}`);
+      console.log(`Inserting live event: ${item.title}`);
       const ev = new Event(item);
       await ev.save();
+      keepIds.push(ev._id);
     }
   }
 
-  console.log('✅ Sample events across all 10 categories successfully updated/seeded!');
+  if (shouldReplace) {
+    const deleted = await Event.deleteMany({ _id: { $nin: keepIds } });
+    console.log(`🗑️ Removed ${deleted.deletedCount} old/expired event(s)`);
+  }
+
+  console.log(`✅ ${keepIds.length} live 2027 events ready in database!`);
   await mongoose.disconnect();
 }
 
@@ -326,4 +332,3 @@ seed().catch(err => {
   console.error('Seeding error:', err);
   process.exit(1);
 });
-
